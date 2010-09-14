@@ -73,6 +73,7 @@ h3. To add another app server to an existing deployment
 <code>
 ALIAS=app03 ROLES=app cap rubber:create
 cap rubber:bootstrap
+cap deploy:setup
 cap deploy
 </code>
 </pre>
