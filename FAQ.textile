@@ -25,4 +25,4 @@ For the free alternatives, aside from poolparty, the main difference to rubber i
 
 h3. What other tools are there for EC2?
 
-* "cloudclick":http://www.cloudkick.com/ is a commercial but free web monitoring/management service for ec2 instances.
+* "cloudkick":http://www.cloudkick.com/ is a commercial but free web monitoring/management service for ec2 instances.
