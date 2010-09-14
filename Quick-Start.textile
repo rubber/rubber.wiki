@@ -2,9 +2,13 @@ You can follow these steps to create a demo app on a single
 instance:
 
 Create a simple rails project:
-bq. rails rubbertest
+<pre>
+<code>
+rails rubbertest
 cd rubbertest
 ./script/generate scaffold post title:string body:text
+</code>
+</pre>
 
 Install rubber:
 ./script/plugin install http://rubber.rubyforge.org/svn/trunk
