@@ -1,7 +1,6 @@
 * An EC2 account with keypair (both public and private keys)
     By default rubber _will_ configure your ec2 security groups for you
-    See the EC2 docs for more details:
-    http://docs.amazonwebservices.com/AWSEC2/2007-08-29/GettingStartedGuide/?ref=get-started
+    See the "EC2 docs":http://docs.amazonwebservices.com/AWSEC2/2007-08-29/GettingStartedGuide/?ref=get-started for more details
 * amazon-ec2: "sudo gem install amazon-ec2"
 * AWS::S3: "sudo gem install aws-s3"
 * Capistrano: "sudo gem install capistrano"
