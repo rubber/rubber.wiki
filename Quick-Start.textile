@@ -3,77 +3,70 @@ instance
 
 h3. Create a simple rails project
 
-<pre>
-<code>
-rails rubbertest
+bc. rails rubbertest
 cd rubbertest
 ./script/generate scaffold post title:string body:text
-</code>
-</pre>
 
 h3. Install rubber
 
-<pre>
-<code>
-./script/plugin install git://github.com/wr0ngway/rubber.git
-./script/generate vulcanize complete_mysql
-</code>
-</pre>
-The complete_mysql generator gives you a deployment setup which inludes nginx, mongrel_cluster, mysql (automatic master/slave replication if you create a second instance in the mysql_slave role) monit and munin.
+First install the gem:
+
+bc. sudo gem install wr0ngway-rubber
+
+Then vulcanize your project, for rails this is via the vulcanize generator:
+
+bc. ./script/generate vulcanize complete_passenger_mysql
+
+For non-rails projects, there is a convenience script bundled with the gem:
+
+bc. vulcanize complete_passenger_mysql
+
+The complete_passenger_mysql generator gives you a deployment setup which includes passenger, apache, haproxy, mysql (automatic master/slave replication if you create other instances in the mysql_slave role) monit and munin.
 
 h3. Configure rubber
 
 Edit config/rubber/rubber.yml.  To do a simple demo, you need real values for these keys:
 
-* aws_access_key
-* aws_secret_access_key
-* aws_account
-* ec2_key_name
-* ec2_key_file (See the [[FAQ]] if having connection issues.)
+* cloud_providers -> aws -> access_key
+* cloud_providers -> aws -> secret_access_key
+* cloud_providers -> aws -> account
+* cloud_providers -> aws -> key_name
+* cloud_providers -> aws -> key_file
 
-For a real app, you should go through all the settings in rubber.yml as well
-as the settings in rubber-MODULE.yml which contains settings specific to
-each MODULE (nginx, mongrel, etc.)
+See the [[FAQ]] if having connection issues.
+
+For a real app, you should go through all the settings in rubber.yml as well as the settings in rubber-MODULE.yml which contains settings specific to each MODULE (apache, passenger, etc.)
 
 h3. Create, bootstrap, then deploy to instance
 
-<pre>
-<code>
-ALIAS=production ROLES=web,haproxy,app,mysql_master cap rubber:create
+Use the convenience task which creates a single instance with all needed roles.  This is also very useful for environments other than production so that each developer can create their own complete staging instance to test on:
+
+bc. cap rubber:create_staging
+# Hit enter at prompts to accept the defaults
+
+Or do the entire process manually:
+
+bc. cap rubber:create
 cap rubber:bootstrap
-cap deploy:setup
-cap deploy:cold
-</code>
-</pre>
+cap deploy
 
-Then you should be able to browse to http://production.foo.com (uses
-/etc/hosts file, so need to set your own domain for the demo).  Note that rubber:bootstrap should be idempotent, so feel free to run it multiple times in the event of a failure like a timeout getting gems from rubyforge.
-
-As a convenience, you could instead run "cap rubber:create_staging" to
-automate the above for a single instance.
+Then you should be able to browse to http://production.foo.com (uses /etc/hosts file, so need to set your own domain for the demo).  Note that rubber:bootstrap should be idempotent, so feel free to run it multiple times in the event of a failure like a timeout getting gems from rubyforge.
 
 h3. For a more complex production setup
 
-<pre>
-<code>
-ALIAS=web01 ROLES=web,haproxy cap rubber:create
+bc. ALIAS=web01 ROLES=web cap rubber:create
 ALIAS=app01 ROLES=app cap rubber:create
 ALIAS=app02 ROLES=app cap rubber:create
-ALIAS=db01 ROLES=mysql_master cap rubber:create
-ALIAS=db02 ROLES=mysql_slave cap rubber:create
+ALIAS=db01 ROLES=db:primary=true cap rubber:create
+ALIAS=db02 ROLES=db cap rubber:create
+ALIAS=tools ROLES=web_tools cap rubber:create
+# web_tools instance listens on http port 8080 by default,
+# set web_tools_user in rubber.yml to access it for munin stats, etc
 cap rubber:bootstrap
-cap deploy:setup
-cap deploy:cold
-</code>
-</pre>
+cap deploy
 
 h3. To add another app server to an existing deployment
 
-<pre>
-<code>
-ALIAS=app03 ROLES=app cap rubber:create
+bc. ALIAS=app03 ROLES=app cap rubber:create
 cap rubber:bootstrap
-cap deploy:setup
 cap deploy
-</code>
-</pre>
