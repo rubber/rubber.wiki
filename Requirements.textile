@@ -2,7 +2,7 @@
     By default rubber _will_ configure your ec2 security groups for you
     See the "EC2 docs":http://docs.amazonwebservices.com/AWSEC2/2007-08-29/GettingStartedGuide/?ref=get-started for more details.  Also see the [[FAQ]] if having ssh connection problems.
 
-If installing as a gem, then "gem install wr0ngway-rubber" takes care of all requirements, otherwise when using as a rails plugin, the following gems need to be installed:
+If installing as a gem, then "gem install rubber" takes care of all requirements, otherwise when using as a rails plugin, the following gems need to be installed:
 * amazon-ec2: "sudo gem install amazon-ec2"
 * AWS::S3: "sudo gem install aws-s3"
 * Capistrano: "sudo gem install capistrano"
