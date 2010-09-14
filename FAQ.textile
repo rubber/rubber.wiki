@@ -24,4 +24,5 @@ If you can't tweak rubber to meet your needs, then there are alternatives:
 For the free alternatives, aside from poolparty, the main difference to rubber is that rubber was built from the ground-up to support deploying to multiple instances, and has a very flexible mechanism for configuring said instances at a host, role or global level.
 
 h3. What other tools are there for EC2?
+
 * "cloudclick":http://www.cloudkick.com/ is a commercial but free web monitoring/management service for ec2 instances.
