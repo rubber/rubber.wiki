@@ -22,13 +22,13 @@ h3. Install rubber
 
 h3. Configure rubber
 
-edit config/rubber/rubber.yml
-For demo, you need real values for these:
- * aws_access_key
- * aws_secret_access_key
- * aws_account
- * ec2_key_name
- * ec2_key_file
+Edit config/rubber/rubber.yml.  To do a simple demo, you need real values for these keys
+
+* aws_access_key
+* aws_secret_access_key
+* aws_account
+* ec2_key_name
+* ec2_key_file
 
 For a real app, you should go through all the settings in rubber.yml as well
 as the settings in rubber-MODULE.yml which contains settings specific to
