@@ -2,6 +2,7 @@ The rubber plugin enables relatively complex multi-instance deployments of RubyO
 
 Like capistrano, rubber is role based, so you can define a set of configuration files for a role and then assign that role to as many concrete instances as needed.  One can also assign multiple roles to a single instance.  This lets one start out with a single ec2 instance (belonging to all roles), and add new instances into the mix as needed to scale specific facets of your deployment, e.g. adding in instances that serve only as an "app" role to handle increased app server load.
 
+* [[Philosophy]]
 * [[Requirements]]
 * [[Quick Start]]
 * [[Installation]]
