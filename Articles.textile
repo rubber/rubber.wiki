@@ -1,1 +1,8 @@
-# "Rubber walkthrough with passenger":http://blog.eizesus.com/2009/3/deploying-ruby-on-rails-on-ec2-using-rubber
+h1. Articles
+
+* "Rubber mention on Ruby5":http://ruby5.envylabs.com/episodes/13-episode-12-september-22-2009
+* "Rubber walkthrough with passenger":http://blog.eizesus.com/2009/3/deploying-ruby-on-rails-on-ec2-using-rubber
+
+h1. Testimonials
+
+* "heypanda":http://github.com/heypanda writes: "Lordy. After wrestling with a BUNCH of half-baked EC2 solutions (either lacking in functionality, clarity, or documentation), it was awesome to stumble upon Rubber"
