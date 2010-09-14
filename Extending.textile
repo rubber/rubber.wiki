@@ -4,7 +4,7 @@ a diff for resolving the conflict.  However, for deployment scripts, there
 is a lot you can do by tying into the existing process flow by using the
 capistrano before/after mechanism.  For example,
 
-<code>
+<pre>
 after "rubber:install_packages", "custom_install"
 before "rubber:install_packages", "custom_install_web"
 
@@ -21,7 +21,7 @@ end
 task :custom_install_web, :roles => :web do
   put(File.read("local/file"), "/some/file")
 end
-</code>
+</pre>
 
 If anyone has any configuration templates similar to what is provided in
 generators/vulcanize/templates, please contribute them to the project,
