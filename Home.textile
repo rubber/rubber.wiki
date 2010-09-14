@@ -10,5 +10,6 @@ Alternatives include "EC2 on Rails":http://ec2onrails.rubyforge.org/, "rubyworks
 # [[Configuration]]
 # [[Running]]
 # [[Extending]]
+# [[FAQ]]
 # "Bugs":http://wr0ngway.lighthouseapp.com/projects/12211-rubber/overview
 # "Discussion Group":http://groups.google.com/group/rubber-ec2
