@@ -1,7 +1,7 @@
 * An EC2 account with keypair (both public and private keys)
     By default rubber _will_ configure your ec2 security groups for you
     See the "EC2 docs":http://docs.amazonwebservices.com/AWSEC2/2007-08-29/GettingStartedGuide/?ref=get-started for more details.  Also see the [[FAQ]] if having ssh connection problems.
-* amazon-ec2: "sudo gem install grempe-amazon-ec2"
+* amazon-ec2: "sudo gem install amazon-ec2"
 * AWS::S3: "sudo gem install aws-s3"
 * Capistrano: "sudo gem install capistrano"
 * nettica gem: "sudo gem install nettica" if using nettica to auto map instances to A records
