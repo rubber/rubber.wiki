@@ -21,7 +21,7 @@ destinations in the nginx.conf need to get updated when we add more app server
 instances.  Look at existing config files for examples of using these two
 configuration objects.
 
-Configuration files are transformed in alphabetic directory order, and the directores are transformed in the following order:
+Configuration files are transformed in alphabetic directory order, and the directories are transformed in the following order:
 # Configuration files that exist in config/rubber/common will be transformed for all hosts.
 # Configuration files that exist in config/rubber/role/<role_name> will only be transformed on the hosts that are members of role_name.
 # Configuration files that exist in config/rubber/host/<host_name> will only be transformed on the hosts with a hostname of host_name.
