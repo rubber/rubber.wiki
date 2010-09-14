@@ -16,5 +16,5 @@ the quantity of instances you need to host your app servers)
 # [[Configuration]]
 # [[Running]]
 # [[Extending]]
-# "Tracking":http://rubber.lighthouseapp.com
+# "Bugs":http://rubber.lighthouseapp.com
 # "Discussion Group":http://groups.google.com/group/rubber-ec2
