@@ -2,7 +2,7 @@ The rubber plugin enables relatively complex multi-instance deployments to Amazo
 
 Like capistrano, rubber is role based, so you can define a set of configuration files for a role and then assign that role to as many concrete instances as needed.  One can also assign multiple roles to a single instance.  This lets one start out with a single ec2 instance (belonging to all roles), and add new instances into the mix as needed to scale specific facets of your deployment, e.g. adding in instances that serve only as an "app" role to handle increased app server load.
 
-Alternatives include "EC2 on Rails":http://ec2onrails.rubyforge.org/, "rubyworks-ec2":http://rubyworks-ec2.rubyforge.org/ ("docs":http://nutrun.com/weblog/rubyworks-production-stack-on-amazon-ec2/), and "Elastic Rails":http://niblets.wordpress.com/2007/04/09/announcing-elastic-rails/ .  The main difference between them and rubber is that rubber was built from the ground-up to support deploying to multiple instances, and has a very flexible mechanism for configuring said instances at a host, role or global level.
+Alternatives include "EC2 on Rails":http://ec2onrails.rubyforge.org/, "rubyworks-ec2":http://rubyworks-ec2.rubyforge.org/ ("docs":http://nutrun.com/weblog/rubyworks-production-stack-on-amazon-ec2/), and "Elastic Rails":http://niblets.wordpress.com/2007/04/09/announcing-elastic-rails/.  The main difference between them and rubber is that rubber was built from the ground-up to support deploying to multiple instances, and has a very flexible mechanism for configuring said instances at a host, role or global level.
 
 # [[Requirements]]
 # [[Quick Start]]
