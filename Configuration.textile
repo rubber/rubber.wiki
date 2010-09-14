@@ -1,3 +1,5 @@
+h3. Configuration Templates
+
 Config files are just ERB templates.  There are some special variables that need to be set at the top of the config template file that control what happens when the template is transformed:
 
 | @path | The output path to write the transformed config file to |
@@ -18,7 +20,18 @@ Configuration files are transformed in alphabetic directory order, and the direc
 # Configuration files that exist in config/rubber/role/<role_name> will only be transformed on the hosts that are members of role_name.
 # Configuration files that exist in config/rubber/host/<host_name> will only be transformed on the hosts with a hostname of host_name.
 
-All the variables used in the config files (and the rubber runtime) are determined by combining all the settings in rubber.yml as well as the
-settings in rubber-MODULE.yml which contains settings specific to each MODULE (nginx, mongrel, etc).  The rubber-MODULE.yml files are read in in alphabetical order.
+h3. Centralized configuration variables
+
+All the variables used in the config files (and the rubber runtime) are determined by combining all the settings in rubber.yml as well as the settings in rubber-MODULE.yml which contains settings specific to each MODULE (nginx, mongrel, etc).  The rubber-MODULE.yml files are read in in alphabetical order.
 
 When combining host/role/global variables in rubber*.yml, scalar (strings, ints) values are overidden by more specific values, that is for the same variable name in all three, the one in host takes precendence followed by role then global.  Non-scalar values (sequences, maps) are merged when combining roles, with keys in maps getting overridden by the more specific ones when there is a conflict.  There currently is no way to override a non-scalar for a more specific group, but I actually haven't needed that capability yet.  You can also refer to other variables within the file like so 'foo: "#{app_name}"'.  You are also allowed to execute arbitrary ruby code in the #{} blocks.
+
+Rubber provides a ralis initializer to make it easy to get at configuration values from within your application.  It sets the global variables RUBBER_CONFIG to contain all the configuration values (rubber*.yml) and RUBBER_INSTANCES to contain a list of the cloud instances (roles, ips, etc).  If using rubber as a plugin in rails, these variables will be available by default.  If running rubber as a gem in rails, you'll need to add a "config.gem 'rubber'" to your environment.rb.  If not running in rails, you'll need to add code to your application initializer that is similar to what the rails initializer does:
+
+bc. require "rubber"
+Rubber::initialize(RAILS_ROOT, RAILS_ENV)
+::RUBBER_CONFIG = Rubber::Configuration.rubber_env
+::RUBBER_INSTANCES = Rubber::Configuration.rubber_instances
+
+
+
