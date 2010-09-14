@@ -30,3 +30,7 @@ For the free alternatives, aside from poolparty, the main difference to rubber i
 h3. What other tools are there for EC2?
 
 * "cloudkick":http://www.cloudkick.com/ is a commercial but free web monitoring/management service for ec2 instances.
+
+h3. I'd like to do some development, but rubber as a gem is tripping me up, what can I do?
+
+Rubber can be installed in vendor/plugins instead of as a gem.  You can do this as a git submodule to your rubber fork, or by just copying it in.  I typically create a dummy rails project and symlink its vendor/plugins/rubber to my local rubber repository.  Here is the "rails template":http://gist.github.com/345436 I use for creating the dummy rails project.  Create the dummy project with a command like: "rails -d mysql -m rubber-dev-rails-template.rb rubbertest" after editing the template for your needs.
