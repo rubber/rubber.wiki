@@ -10,7 +10,7 @@ h3. Install rubber
 
 First install the gem:
 
-bc. sudo gem install rubber
+bc. sudo gem install rubber # or wr0ngway-rubber to get the gem from github
 
 Then vulcanize your project, for rails this is via the vulcanize generator:
 
