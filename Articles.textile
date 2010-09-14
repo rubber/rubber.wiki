@@ -1,0 +1,1 @@
+# "Rubber walkthrough with passenger":http://blog.eizesus.com/2009/3/deploying-ruby-on-rails-on-ec2-using-rubber
