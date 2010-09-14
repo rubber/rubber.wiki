@@ -11,7 +11,8 @@ cd rubbertest
 </code>
 </pre>
 
-Install rubber:
+h3. Install rubber
+
 <pre>
 <code>
 ./script/plugin install git://github.com/wr0ngway/rubber.git
@@ -19,7 +20,8 @@ Install rubber:
 </code>
 </pre>
 
-Configure rubber:
+h3. Configure rubber
+
 edit config/rubber/rubber.yml
 For demo, you need real values for these:
  * aws_access_key
@@ -32,7 +34,8 @@ For a real app, you should go through all the settings in rubber.yml as well
 as the settings in rubber-MODULE.yml which contains settings specific to
 each MODULE (nginx, mongrel, etc)
 
-Create, bootstrap, then deploy to instance:
+h3. Create, bootstrap, then deploy to instance
+
 <pre>
 <code>
 ALIAS=production ROLES=web,app,mysql_master cap rubber:create
@@ -48,7 +51,7 @@ Then you should be able to browse to http://production.foo.com (uses
 As a convenience, you could instead run "cap rubber:create_staging" to
 automate the above for a single instance.
 
-For a more complex production setup
+h3. For a more complex production setup
 
 <pre>
 <code>
@@ -63,7 +66,7 @@ cap deploy:cold
 </code>
 </pre>
 
-To add another app server to an existing deployment:
+h3. To add another app server to an existing deployment
 
 <pre>
 <code>
