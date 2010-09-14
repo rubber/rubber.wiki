@@ -14,8 +14,8 @@ happens when the template is transformed:
 Of the above, the only variables that are required are @path or both of @read_cmd and @write_cmd
 
 In addition, within the config templates you have access to the rubber
-configuration objects rubber_env <pre>(rubber*.yml) and rubber_instances
-(instance*.yml)</pre>.  This makes it possible to write config files in such a way
+configuration objects rubber_env (rubber*.yml) and rubber_instances
+(instance*.yml).  This makes it possible to write config files in such a way
 that adding more instances gets handled automatically - e.g. the proxy
 destinations in the nginx.conf need to get updated when we add more app server
 instances.  Look at existing config files for examples of using these two
