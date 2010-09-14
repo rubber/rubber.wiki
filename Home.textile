@@ -10,9 +10,9 @@ That is, you can define a set of configuration files for a role, thereby making
 it easy to create as many instance for that role as you desire (e.g. scaling up
 the quantity of instances you need to host your app servers)
 
-[[Requirements]]
-[[Quick Start]]
-[[Installation]]
-[[Configuration]]
-[[Running]]
-[[Extending]]
+# [[Requirements]]
+# [[Quick Start]]
+# [[Installation]]
+# [[Configuration]]
+# [[Running]]
+# [[Extending]]
