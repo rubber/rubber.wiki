@@ -16,9 +16,10 @@ h3. Install rubber
 <pre>
 <code>
 ./script/plugin install git://github.com/wr0ngway/rubber.git
-./script/generate vulcanize minimal_mysql
+./script/generate vulcanize complete_mysql
 </code>
 </pre>
+The complete_mysql gnerator gives you a deployment setup which inludes nginx, mongrel_cluster, mysql (automatic master/slave replication if you create a second instance in the mysl_slave role) monit and munin.
 
 h3. Configure rubber
 
