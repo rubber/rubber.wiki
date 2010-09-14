@@ -1,6 +1,13 @@
-First, Rubber needs to be installed as a rails plugin.  Then run its
+First, rubber needs to be installed as a plugin into your rails project.  Then run its
 vulcanize generator to add a basic set of configuration files to your
 project.
+
+<pre>
+<code>
+./script/plugin install git://github.com/wr0ngway/rubber.git
+./script/generate vulcanize complete_mysql
+</code>
+</pre>
 
 The vulcanize generator follows a mixin model.  You can choose to generate
 a complete deployment scenario like "mysql_complete", or you can start with
