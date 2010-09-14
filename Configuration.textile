@@ -2,9 +2,9 @@ Config files are just ERB templates.  There are some special variables that
 need to be set at the top of the config template file that control what
 happens when the template is transformed:
 
-@path       The output path to write the transformed config file to
-@read_cmd   The command to use for reading the original config file from
-            e.g. "crontab -l"
+| @path | The output path to write the transformed config file to |
+| @read_cmd | The command to use for reading the original config file from, e.g. "crontab -l" |
+
 @write_cmd  The command to use for piping the transformed config file to
             e.g. "crontab -"
 @post       The command to run after generating the config file ONLY if it
