@@ -2,6 +2,7 @@ You can follow these steps to create a demo app on a single
 instance
 
 h2. Create a simple rails project
+
 <pre>
 <code>
 rails rubbertest
