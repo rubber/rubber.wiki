@@ -47,7 +47,7 @@ cap deploy:cold
 </pre>
 
 Then you should be able to browse to http://production.foo.com (uses
-/etc/hosts file, so need to set your own domain for the demo)
+/etc/hosts file, so need to set your own domain for the demo).  Note that rubber:bootstrap should be idempotent, so feel free to run it multiple times in the event of a failure like a timeout getting gems from rubyforge.
 
 As a convenience, you could instead run "cap rubber:create_staging" to
 automate the above for a single instance.
