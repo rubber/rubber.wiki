@@ -1,5 +1,4 @@
-You can follow these steps to create a demo app on a single
-instance
+You can follow these steps to create a demo app on a single instance
 
 h3. Create a simple rails project
 
@@ -50,7 +49,7 @@ bc. cap rubber:create
 cap rubber:bootstrap
 cap deploy
 
-Then you should be able to browse to http://production.foo.com (uses /etc/hosts file, so need to set your own domain for the demo).  Note that rubber:bootstrap should be idempotent, so feel free to run it multiple times in the event of a failure like a timeout getting gems from rubyforge.
+Then you should be able to browse to http://production.foo.com - rubber maps aliases to instances in the /etc/hosts file by default, so you don't need your own domain for the demo, however with your own domain you can map aliases to IPs using a dns provider like nettica/zerigo.  Note that rubber:bootstrap should be idempotent, so feel free to run it multiple times in the event of a failure like a timeout getting gems from rubyforge.
 
 h3. For a more complex production setup
 
