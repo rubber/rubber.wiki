@@ -29,7 +29,7 @@ Edit config/rubber/rubber.yml.  To do a simple demo, you need real values for th
 * aws_secret_access_key
 * aws_account
 * ec2_key_name
-* ec2_key_file
+* ec2_key_file (See the [[FAQ]] if having connection issues.)
 
 For a real app, you should go through all the settings in rubber.yml as well
 as the settings in rubber-MODULE.yml which contains settings specific to
