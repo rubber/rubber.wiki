@@ -16,5 +16,5 @@ the quantity of instances you need to host your app servers)
 # [[Configuration]]
 # [[Running]]
 # [[Extending]]
-# "Bugs":http://rubber.lighthouseapp.com
+# "Bugs":hhttp://rubber.lighthouseapp.com/projects/12208-rubber/overview
 # "Discussion Group":http://groups.google.com/group/rubber-ec2
