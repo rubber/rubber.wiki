@@ -11,11 +11,15 @@ cd rubbertest
 </pre>
 
 Install rubber:
+<pre>
+<code>
 ./script/plugin install http://rubber.rubyforge.org/svn/trunk
 ./script/generate vulcanize minimal_mysql
+</code>
+</pre>
 
 Configure rubber:
-<edit config/rubber/rubber.yml>
+edit config/rubber/rubber.yml
 For demo, you need real values for these:
   aws_access_key
   aws_secret_access_key
@@ -28,10 +32,14 @@ as the settings in rubber-MODULE.yml which contains settings specific to
 each MODULE (nginx, mongrel, etc)
 
 Create, bootstrap, then deploy to instance:
+<pre>
+<code>
 ALIAS=production ROLES=web,app,mysql_master cap rubber:create
 cap rubber:bootstrap
 cap deploy:setup
 cap deploy:cold
+</code>
+</pre>
 
 Then you should be able to browse to http://production.foo.com (uses
 /etc/hosts file, so need to set your own domain for the demo)
@@ -41,6 +49,8 @@ automate the above for a single instance.
 
 For a more complex production setup
 
+<pre>
+<code>
 ALIAS=web01 ROLES=web cap rubber:create
 ALIAS=app01 ROLES=app cap rubber:create
 ALIAS=app02 ROLES=app cap rubber:create
@@ -49,9 +59,15 @@ ALIAS=db02 ROLES=mysql_slave cap rubber:create
 cap rubber:bootstrap
 cap deploy:setup
 cap deploy:cold
+</code>
+</pre>
 
 To add another app server to an existing deployment:
 
+<pre>
+<code>
 ALIAS=app03 ROLES=app cap rubber:create
 cap rubber:bootstrap
 cap deploy
+</code>
+</pre>
