@@ -1,4 +1,4 @@
-This is the current list of capistrano commands for a rubber instance. You can also see this by typing:
+This is the current list of capistrano commands for a rubber instance vulcanized with <code>complete_passenger_mysql</code>. You can  see this for your specific modules by typing:
  <code>cap -T | grep rubber</code>
 
 <pre>
