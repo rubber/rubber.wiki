@@ -6,6 +6,15 @@ Note that capistrano needs both a public and private key file in the same direct
 
 Alternatively, one can leave ec2_key_file unset and use ssh-add or edit ~/.ssh/config to add your ec2 key to the set used to authenticate with.
 
+h3. SSH still won't connect, what else can I try?
+
+What does your cloud_providers -> aws -> key_file look like in rubber.yml?  The default is:
+key_file: "#{Dir[(File.expand_path('~') rescue '/root') + '/.ec2/*' + cloud_providers.aws.key_name].first}"
+
+Which would not match a keyfile that ends in a .pem extension.  
+
+Another problem I've seen is for people that have many keys in their ssh-agent.  By default, an ubuntu instance only allows a few attempts before failing, so if you have many keys, it tries them serially and will fail before reaching the right one.  You can clear out your keys with "ssh-add -D"
+
 h3. How do I access the same configuration values I use in my config templates in my application.
 
 Rubber sets up RUBBER_CONFIG/RUBBER_INSTANCE global variables within a rails initializer.  If installed as a gem, you'll need to add a "config.gem 'rubber'" to get the initializer to load.  See [[Configuration]] for more details.
