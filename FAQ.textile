@@ -6,6 +6,10 @@ Note that capistrano needs both a public and private key file in the same direct
 
 Alternatively, one can leave ec2_key_file unset and use ssh-add or edit ~/.ssh/config to add your ec2 key to the set used to authenticate with.
 
+h3. How do I access the same configuration values I use in my config templates in my application.
+
+Rubber sets up RUBBER_CONFIG/RUBBER_INSTANCE global variables within a rails initializer.  If installed as a gem, you'll need to add a "config.gem 'rubber'" to get the initializer to load.  See [[Configuration]] for more details.
+
 h3.  Rubber looks nice, but its not quite what I need, are there any alternatives?
 
 If you can't tweak rubber to meet your needs, then there are alternatives:
