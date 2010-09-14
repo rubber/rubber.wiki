@@ -13,7 +13,7 @@ cd rubbertest
 Install rubber:
 <pre>
 <code>
-./script/plugin install http://rubber.rubyforge.org/svn/trunk
+./script/plugin install git://github.com/wr0ngway/rubber.git
 ./script/generate vulcanize minimal_mysql
 </code>
 </pre>
