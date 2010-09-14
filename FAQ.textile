@@ -1,3 +1,18 @@
 h3. Why won't rubber connect to my ec2 instance?
 
 Note that capistrano needs both a public and private key file in the same directory in order to connect when setting the rubber config option for ec2_key_file (which should point to the private key file). The easiest way to get this is to create an instance and ssh into it to grab the file at /mnt/openssh_id.pub. Alternatively, one can leave ec2_key_file unset and use ssh-add or edit ~/.ssh/config to add your ec2 key to the set used to authenticate with.
+
+h3.  Rubber looks nice, but its not quite what I need, are there any alternatives?
+
+If you can't tweak rubber to meet your needs, then there are alternatives:
+# Free
+## "EC2 on Rails":http://ec2onrails.rubyforge.org/
+## "rubyworks-ec2":http://rubyworks-ec2.rubyforge.org/ ("docs":http://nutrun.com/weblog/rubyworks-production-stack-on-amazon-ec2/)
+## "Elastic Rails":http://niblets.wordpress.com/2007/04/09/announcing-elastic-rails/
+## "PoolParty":http://github.com/auser/pool-party
+# Commercial
+## "RightScale":http://www.rightscale.com
+## "Heroku":http://www.heroku.com
+## "EngineYard":http://www.engineyard.com
+
+For the free alternatives, aside from poolparty, the main difference to rubber is that rubber was built from the ground-up to support deploying to multiple instances, and has a very flexible mechanism for configuring said instances at a host, role or global level.
