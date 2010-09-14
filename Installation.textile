@@ -21,7 +21,7 @@ and add in monit for making sure your components stay running
 
 Each component/stack will install a set of transformable config files, a
 rubber-__module__.yml file for configuring their transformation, and a
-deploy-module.rb file for doing the right thing for that module during
+deploy-__module__.rb file for doing the right thing for that module during
 deployment.  I try to ensure that all components have sane defaults so
 they will work out of the box, but you'll still want to peruse the files
 they generate to customize their behavior.
