@@ -5,14 +5,14 @@ Note that capistrano needs both a public and private key file in the same direct
 h3.  Rubber looks nice, but its not quite what I need, are there any alternatives?
 
 If you can't tweak rubber to meet your needs, then there are alternatives:
-# Free
-## "EC2 on Rails":http://ec2onrails.rubyforge.org/
-## "rubyworks-ec2":http://rubyworks-ec2.rubyforge.org/ ("docs":http://nutrun.com/weblog/rubyworks-production-stack-on-amazon-ec2/)
-## "Elastic Rails":http://niblets.wordpress.com/2007/04/09/announcing-elastic-rails/
-## "PoolParty":http://github.com/auser/pool-party
-# Commercial
-## "RightScale":http://www.rightscale.com
-## "Heroku":http://www.heroku.com
-## "EngineYard":http://www.engineyard.com
+* Free
+** "EC2 on Rails":http://ec2onrails.rubyforge.org/
+** "rubyworks-ec2":http://rubyworks-ec2.rubyforge.org/ ("docs":http://nutrun.com/weblog/rubyworks-production-stack-on-amazon-ec2/)
+** "Elastic Rails":http://niblets.wordpress.com/2007/04/09/announcing-elastic-rails/
+** "PoolParty":http://github.com/auser/pool-party
+* Commercial
+** "RightScale":http://www.rightscale.com
+** "Heroku":http://www.heroku.com
+** "EngineYard":http://www.engineyard.com
 
 For the free alternatives, aside from poolparty, the main difference to rubber is that rubber was built from the ground-up to support deploying to multiple instances, and has a very flexible mechanism for configuring said instances at a host, role or global level.
