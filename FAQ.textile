@@ -18,5 +18,6 @@ If you can't tweak rubber to meet your needs, then there are alternatives:
 ** "RightScale":http://www.rightscale.com
 ** "Heroku":http://www.heroku.com
 ** "EngineYard":http://www.engineyard.com
+** "Morph Labs":http://www.mor.ph/
 
 For the free alternatives, aside from poolparty, the main difference to rubber is that rubber was built from the ground-up to support deploying to multiple instances, and has a very flexible mechanism for configuring said instances at a host, role or global level.
