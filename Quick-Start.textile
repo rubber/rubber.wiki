@@ -19,11 +19,11 @@ h3. Install rubber
 ./script/generate vulcanize complete_mysql
 </code>
 </pre>
-The complete_mysql gnerator gives you a deployment setup which inludes nginx, mongrel_cluster, mysql (automatic master/slave replication if you create a second instance in the mysl_slave role) monit and munin.
+The complete_mysql generator gives you a deployment setup which inludes nginx, mongrel_cluster, mysql (automatic master/slave replication if you create a second instance in the mysql_slave role) monit and munin.
 
 h3. Configure rubber
 
-Edit config/rubber/rubber.yml.  To do a simple demo, you need real values for these keys
+Edit config/rubber/rubber.yml.  To do a simple demo, you need real values for these keys:
 
 * aws_access_key
 * aws_secret_access_key
@@ -33,7 +33,7 @@ Edit config/rubber/rubber.yml.  To do a simple demo, you need real values for th
 
 For a real app, you should go through all the settings in rubber.yml as well
 as the settings in rubber-MODULE.yml which contains settings specific to
-each MODULE (nginx, mongrel, etc)
+each MODULE (nginx, mongrel, etc.)
 
 h3. Create, bootstrap, then deploy to instance
 
