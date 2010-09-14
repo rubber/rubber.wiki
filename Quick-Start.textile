@@ -66,7 +66,7 @@ If you want to be able to check on server statistics (munin) or hit the monit/ha
 
 bc. ALIAS=tools ROLES=web_tools cap rubber:create
 cap rubber:bootstrap
-cap rubber:deploy
+cap deploy
 
 Now you can hit http://tools.foo.com:8080 to see stats on all the servers in your cluster.  Note that clusters are isolated by RUBBER_ENV/RAILS_ENV, so don't expect to see your staging server's data in your production server's web admin.  If you only want a single production instance, you can add the web_tools role when creating that production instance.  As an additional benefit, monit and munin are configured to automatically send email to admin_email (rubber.yml) whenever anything interesting happens (restart of services, too much machine load, not enough disk space, etc).
 
