@@ -46,7 +46,15 @@ h4. As a local gem
 
 First, checkout your fork of rubber. Then, in your Gemfile, specify the `:path` option like this to use your local repository:
 
-    gem "rubber", :path => "/path/to/rubber"
+```ruby
+  gem "rubber", :path => "/path/to/rubber"
+```
+If you run `cap`, make sure to use `bundle exec`
+
+```bash
+  bundle exec cap rubber:create
+```
+
 
 h4. As a Rails Plugin
 
