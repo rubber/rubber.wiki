@@ -42,4 +42,13 @@ h3. What other tools are there for EC2?
 
 h3. I'd like to do some development, but rubber as a gem is tripping me up, what can I do?
 
+h4. As a local gem
+
+First, checkout your fork of rubber. Then, in your Gemfile, specify the `:path` option like this to use your local repository:
+
+    gem "rubber", :path => "/path/to/rubber"
+
+h4. As a Rails Plugin
+
 Rubber can be installed in vendor/plugins instead of as a gem.  You can do this as a git submodule to your rubber fork, or by just copying it in.  I typically create a dummy rails project and symlink its vendor/plugins/rubber to my local rubber repository.  Here is the "rails template":http://gist.github.com/345436 I use for creating the dummy rails project.  Create the dummy project with a command like: "rails -d mysql -m rubber-dev-rails-template.rb rubbertest" after editing the template for your needs.
+
