@@ -60,3 +60,32 @@ h4. As a Rails Plugin
 
 Rubber can be installed in vendor/plugins instead of as a gem.  You can do this as a git submodule to your rubber fork, or by just copying it in.  I typically create a dummy rails project and symlink its vendor/plugins/rubber to my local rubber repository.  Here is the "rails template":http://gist.github.com/345436 I use for creating the dummy rails project.  Create the dummy project with a command like: "rails -d mysql -m rubber-dev-rails-template.rb rubbertest" after editing the template for your needs.
 
+h3. How do I execute tasks (e.g. bootstrap, deploy) just for a subset of hosts?
+
+If you don't want a task to happend globally, you can limit the scope by use of the FILTER or FILTER_ROLES environment variables.
+
+For Example:
+
+Say you have the following hosts/roles:
+
+host1 => role1
+host2 => role1
+host3 => role2
+host4 => role2
+
+To run just to host1 and host2:
+cap deploy FILTER=host1,host2
+
+All hosts except host1: 
+cap deploy FILTER=-host1
+
+TO host3, host4:
+cap deploy FILTER_ROLES=role2
+
+To host1, host2:
+cap deploy FILTER_ROLES=-role2
+
+To host2:
+cap deploy FILTER_ROLES=role1 FILTER=-host1
+
+FILTER(_ROLES) will work for limiting *any* rubber/capistrano task, and takes a csv list of aliases to filter that task for, as well as any tasks that end up getting called by that task.  Note that this is not the same as the standard filtering provided by capistrano with the HOSTS/ROLES env variables.  In the cap case, it actually forces all tasks, regardless of the role specified for them, to run on the given hosts/roles.  In the rubber/filter case, the only tasks that are run are those with roles/hosts that match the given filter.
