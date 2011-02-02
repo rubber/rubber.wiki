@@ -84,6 +84,7 @@ cap deploy FILTER_ROLES=role2
 
 To host1, host2:
 cap deploy FILTER_ROLES=-role2
+_(Note the '-' in front or 'role2' in order to denote exclusion.)_
 
 To host2:
 cap deploy FILTER_ROLES=role1 FILTER=-host1
