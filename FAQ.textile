@@ -62,7 +62,7 @@ Rubber can be installed in vendor/plugins instead of as a gem.  You can do this 
 
 h3. How do I execute tasks (e.g. bootstrap, deploy) just for a subset of hosts?
 
-If you don't want a task to happend globally, you can limit the scope by use of the FILTER or FILTER_ROLES environment variables.
+If you don't want a task to happen globally, you can limit the scope by use of the FILTER or FILTER_ROLES environment variables.
 
 For Example:
 
@@ -79,7 +79,7 @@ cap deploy FILTER=host1,host2
 All hosts except host1: 
 cap deploy FILTER=-host1
 
-TO host3, host4:
+To host3, host4:
 cap deploy FILTER_ROLES=role2
 
 To host1, host2:
