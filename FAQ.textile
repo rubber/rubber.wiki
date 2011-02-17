@@ -21,7 +21,7 @@ Rubber sets up RUBBER_CONFIG/RUBBER_INSTANCE global variables within a rails ini
 
 h3. Why is Rubber failing to update my DNS via Nettica?
 
-First ensure that your credentials are correct. If that's not the problem, you're most likely receiving a 404 because you don't have a bulk DNS account. You can find out more information and upgrade your account by visiting https://www.nettica.com/Domain/Bulk.aspx
+First ensure that your credentials are correct. If that's not the problem, you're most likely receiving a 404 because you don't have a "bulk DNS account":https://www.nettica.com/Domain/Bulk.aspx You'll need to purchase one to use the web services API.
 
 h3.  Rubber looks nice, but its not quite what I need, are there any alternatives?
 
