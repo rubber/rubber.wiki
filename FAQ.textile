@@ -19,6 +19,10 @@ h3. How do I access the same configuration values I use in my config templates i
 
 Rubber sets up RUBBER_CONFIG/RUBBER_INSTANCE global variables within a rails initializer.  If installed as a gem, you'll need to add a "config.gem 'rubber'" to get the initializer to load.  See [[Configuration]] for more details.
 
+h3. Why is Rubber failing to update my DNS via Nettica?
+
+First ensure that your credentials are correct. If that's not the problem, you're most likely receiving a 404 because you don't have a bulk DNS account. You can find out more information and upgrade your account by visiting https://www.nettica.com/Domain/Bulk.aspx
+
 h3.  Rubber looks nice, but its not quite what I need, are there any alternatives?
 
 If you can't tweak rubber to meet your needs, then there are alternatives:
