@@ -9,6 +9,7 @@ Like capistrano, rubber is role based, so you can define a set of configuration 
 * [[Configuration]]
 * [[Running]]
 * [[Extending]]
+* [[Commands]]
 * [[FAQ]]
 * [[Upgrading]]
 * "Bugs":http://github.com/wr0ngway/rubber/issues
