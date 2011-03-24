@@ -5,6 +5,7 @@ h1. Articles
 * "Rubber mentioned in the RailsEnvy podcast":http://railsenvy.com/2009/09/23/episode-093
 * "Rubber mentioned in the Ruby5 podcast":http://ruby5.envylabs.com/episodes/13-episode-12-september-22-2009
 * "Rubber walkthrough with passenger":http://blog.eizesus.com/2009/3/deploying-ruby-on-rails-on-ec2-using-rubber
+* "How to Deploy a Rails app to EC2 in less than an hour using Rubber":http://ginzametrics.com/deploy-rails-app-to-ec2-with-rubber.html
 
 h1. Testimonials
 
