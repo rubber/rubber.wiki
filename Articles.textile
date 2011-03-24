@@ -9,4 +9,4 @@ h1. Articles
 h1. Testimonials
 
 * "heypanda":http://github.com/heypanda writes: "Lordy. After wrestling with a BUNCH of half-baked EC2 solutions (either lacking in functionality, clarity, or documentation), it was awesome to stumble upon Rubber"
-* "shaug":http://github.com/shaug writes: "Sparkbuy switched from EngineYard to a rubber-managed deployment 2 weeks prior to launch. Not only did we save money, but we gained back direct control of our servers without having to get messy with chef."
+* "shaug":http://github.com/shaug writes: "We switched from EngineYard to a rubber-managed deployment 2 weeks prior to launch. Not only did we save money, but we gained back direct control of our servers without having to get messy with chef."
