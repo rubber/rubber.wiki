@@ -96,7 +96,8 @@ cap deploy FILTER_ROLES=role1 FILTER=-host1
 
 FILTER(_ROLES) will work for limiting *any* rubber/capistrano task, and takes a csv list of aliases to filter that task for, as well as any tasks that end up getting called by that task.  Note that this is not the same as the standard filtering provided by capistrano with the HOSTS/ROLES env variables.  In the cap case, it actually forces all tasks, regardless of the role specified for them, to run on the given hosts/roles.  In the rubber/filter case, the only tasks that are run are those with roles/hosts that match the given filter.
 
-h3. Problem with missing gem during some rake tasks executed by capistrano.
+h3. Problem with missing gem during some rake tasks executed by capistrano
+
 Seems to be actual for rubber 1.13.0
 My case:
 cap RUBBER_ENV=staging deploy:cold
