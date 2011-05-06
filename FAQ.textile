@@ -102,7 +102,7 @@ Seems to be actual for rubber 1.13.0
 My case:
 cap RUBBER_ENV=staging deploy:cold
 output:
- * executing "cd /mnt/app-staging/releases/20110506104005; bundle exec rake RAILS_ENV=staging  db:migrate"
+ * executing "cd /mnt/app-staging/releases/20110506104005; rake RAILS_ENV=staging  db:migrate"
     servers: ["staging.app.com"]
     [staging.app.com] executing command
  ** [out :: staging.app.com] (in /mnt/app-staging/releases/20110506104005)
