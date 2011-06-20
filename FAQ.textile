@@ -113,4 +113,11 @@ output:
 That is bundler issue. Solution worker for me:
 https://github.com/carlhuda/bundler/issues/894
 
+h3. Couldn't parse YAML at line X column X
 
+When you see this error add the following lines to boot.rb file (if its a rails environment)
+
+bq. require 'yaml'
+YAML::ENGINE.yamler= 'syck'
+
+For more information pelase refer to "question at stackoverflow":http://stackoverflow.com/questions/4980877/rails-error-couldnt-parse-yaml
