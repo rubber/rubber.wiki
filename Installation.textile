@@ -1,4 +1,4 @@
-Rubber can be installed as a rubygem (recommended) or as a plugin into your rails project.  The gem is available as "rubber" from gemcutter or as "wr0ngway-rubber" from github.  Once installed, you need to vulcanize your project by running rubber's vulcanize generator to add a basic set of configuration files to your project.
+Rubber can be installed as a rubygem (recommended) or as a plugin into your rails project. Once installed, you need to vulcanize your project by running rubber's vulcanize generator to add a basic set of configuration files to your project.
 
 bc. sudo gem install rubber
 ./script/generate vulcanize complete_passenger_mysql
