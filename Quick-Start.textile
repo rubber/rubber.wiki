@@ -2,9 +2,17 @@ You can follow these steps to create a demo app on a single instance
 
 h3. Create a simple rails project
 
+Rails 2:
+
 bc. rails rubbertest
 cd rubbertest
 ./script/generate scaffold post title:string body:text
+
+Rails 3:
+
+bc. rails new rubbertest
+cd rubbertest
+rails g scaffold post title:string body:text
 
 h3. Install rubber
 
@@ -14,7 +22,13 @@ bc. sudo gem install rubber
 
 Then vulcanize your project, for rails this is via the vulcanize generator:
 
+Rails 2:
+
 bc. ./script/generate vulcanize complete_passenger_mysql
+
+Rails 3:
+
+bc. rails g vulcanize complete_passenger_mysql
 
 For non-rails projects, there is a convenience script bundled with the gem:
 
