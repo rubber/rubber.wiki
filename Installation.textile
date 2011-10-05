@@ -14,7 +14,7 @@ bc. ./script/generate vulcanize mysql_minimal
 
 to setup a minimal mysql setup (a stack made up of mysql, mongrel and nginx), and add in monit for making sure your components stay running.
 
-Each component/stack will install a set of transformable config files, a rubber-__module__.yml file for configuring their transformation, and a deploy-__module__.rb file for doing the right thing for that module during deployment.  I try to ensure that all components have sane defaults so they will work out of the box, but you'll still want to peruse the files they generate to customize their behavior.
+Each component/stack will install a set of transformable config files, a rubber-__module__.yml file for configuring their transformation, and a deploy-__module__.rb file for doing the right thing for that module during deployment.  I try to ensure that all components have the same defaults so they will work out of the box, but you'll still want to peruse the files they generate to customize their behavior.
 
 Edit config/rubber/rubber*.yml to add your settings.  You can edit or add to the config files in RAILS_ROOT/config/rubber/<common|role|host> to transform those config files globally for all instances or for specific roles and/or hosts.
 
