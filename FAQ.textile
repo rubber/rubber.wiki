@@ -27,7 +27,7 @@ FILTER=host cap rubber:bootstrap
 cap deploy
 -> Replace web01 with the instance alias you gave your app.
 
-If this fails you may have an issue with your SSH keys. If Amazon produced a key for you called disney-key.pem, rename this to disney-key, place it in ~/.ec2/ and generate a disney-key.pub with your public key.
+If this fails you may have an issue with your SSH keys. If Amazon produced a key for you called disney-key.pem, rename this to disney-key, place it in ~/.ec2/ and, within that same directory, generate a disney-key.pub with your public key.
 
 h3. Why is Rubber failing to update my DNS via Nettica?
 
