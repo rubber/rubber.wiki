@@ -19,6 +19,16 @@ h3. How do I access the same configuration values I use in my config templates i
 
 Rubber sets up RUBBER_CONFIG/RUBBER_INSTANCE global variables within a rails initializer.  If installed as a gem, you'll need to add a "config.gem 'rubber'" to get the initializer to load.  See [[Configuration]] for more details.
 
+h3. The rubber create command times out during allow_root_ssh. What should I do?
+
+Often this is a net-ssh timeout. Your first course of action is to try resuming the create command a few times with the following:
+ALIAS=web01 cap rubber:refresh
+FILTER=host cap rubber:bootstrap
+cap deploy
+-> Replace web01 with the instance alias you gave your app.
+
+If this fails you may have an issue with your SSH keys. If Amazon produced a key for you called disney-key.pem, rename this to disney-key, place it in ~/.ec2/ and generate a disney-key.pub with your public key.
+
 h3. Why is Rubber failing to update my DNS via Nettica?
 
 First ensure that your credentials are correct. If that's not the problem, you're most likely receiving a 404 because you don't have a "bulk DNS account":https://www.nettica.com/Domain/Bulk.aspx You'll need to purchase one to use the web services API.
