@@ -1,0 +1,19 @@
+The rubber plugin enables relatively complex multi-instance deployments of RubyOnRails applications to Amazon's Elastic Compute Cloud (EC2).
+
+Like capistrano, rubber is role based, so you can define a set of configuration files for a role and then assign that role to as many concrete instances as needed.  One can also assign multiple roles to a single instance.  This lets one start out with a single ec2 instance (belonging to all roles), and add new instances into the mix as needed to scale specific facets of your deployment, e.g. adding in instances that serve only as an "app" role to handle increased app server load.
+
+* [[Philosophy]]
+* [[Requirements]]
+* [[Quick Start]]
+* [[Installation]]
+* [[Configuration]]
+* [[Running]]
+* [[Extending]]
+* [[Commands]]
+* [[FAQ]]
+* [[Upgrading]]
+* "Bugs":http://github.com/wr0ngway/rubber/issues
+* "Discussion Group / Mailing list":http://groups.google.com/group/rubber-ec2
+* "IRC [#rubberec2 on freenode]":irc://irc.freenode.net/rubberec2
+* [[Articles]]
+* "Twitter":http://twitter.com/rubberec2

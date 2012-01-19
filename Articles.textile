@@ -1,0 +1,13 @@
+h1. Articles
+
+* "Intro to rubber in the Scaling Rails series on Envy Labs":http://blog.envylabs.com/2009/11/scaling-rails-part-3/
+* "NH ruby group presentation on rubber":http://blog.zerosum.org/2009/11/17/ec2-deployment-with-rubber
+* "Rubber mentioned in the RailsEnvy podcast":http://railsenvy.com/2009/09/23/episode-093
+* "Rubber mentioned in the Ruby5 podcast":http://ruby5.envylabs.com/episodes/13-episode-12-september-22-2009
+* "Rubber walkthrough with passenger":http://blog.eizesus.com/2009/3/deploying-ruby-on-rails-on-ec2-using-rubber
+* "rails + rubber + github + amazon ec2 free tier step by step":http://ilakeruby.blogspot.com/2011/04/rails-rubber-github-amazon-free-tier.html
+
+h1. Testimonials
+
+* "heypanda":http://github.com/heypanda writes: "Lordy. After wrestling with a BUNCH of half-baked EC2 solutions (either lacking in functionality, clarity, or documentation), it was awesome to stumble upon Rubber"
+* "shaug":http://github.com/shaug writes: "Sparkbuy switched from EngineYard to a rubber-managed deployment 2 weeks prior to launch. Not only did we save money, but we gained back direct control of our servers without having to get messy with chef."
