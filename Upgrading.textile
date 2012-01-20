@@ -1,3 +1,17 @@
+h2. Upgrading to a new version of rubber
+
+After installing the new rubber gem, you must rerun the vulcanize command for all the recipes you originally installed. For example, if you orignally used rubber via "rails g vulcanize complete_passenger_postgresql", run that command again && allow it to overwrite all the conflicts.
+
+Then, using gitx (or your favorite diffing tool), examine all of the differences carefully. Typically you will want to accept any files you haven't customized, but in general you should accept the files:
+* 'deploy-xxxx', like "deploy-passenger.rb". That's an updated recipe, you need it.
+* anything under role => again, that's part of the new recipe, you need it
+
+However, it gets trickier in the .yml files, because you need to watch out for new options that have appeared, initializing them with appropriate defaults, while making sure that you preserve your application-specific values.
+
+deploy.rb is another file to carefully hand merge any custom steps you might have with the new code.
+
+You should also double check that there aren't files that need to be manually deleted since vulcanize doesn't track if a file has been removed from a recipe.
+
 h2. 1.5.0 Upgrade Notes
 
 Rubber switched to using RVM for ruby management in rubber 1.5.0.  If you don't change your rubber configuration, things will likely still work for you, but it's not recommended and results may vary.  <b>NB: This will not affect running instances; it is only important for newly created instances.</b>
