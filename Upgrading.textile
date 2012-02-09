@@ -41,7 +41,7 @@ Rubber < 2.0.0 provides rake tasks and a handful of scripts to perform a variety
 
 To learn more about how to use the new command, run @rubber --help@.
 
-h3. Au Revoir Munin
+h3. Switch to Collectd & Graphite
 
 Munin is a great monitoring and graphing package.  Unfortunately, it requires a lot of resources to run well and that was creating issues for users with even modestly-sized clusters.  We've replaced munin with the collectd & graphite combination.  This is much lighter weight and makes it considerably easier to create graphs with arbitrary metrics on the fly.  One down side with the migration is we lost the default set of munin graphs, so you'll have to manually construct that in your dashboard.  We're looking to add default recipes into rubber for future releases.
 
