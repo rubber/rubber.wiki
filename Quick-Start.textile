@@ -28,11 +28,11 @@ bc. ./script/generate vulcanize complete_passenger_mysql
 
 Rails 3:
 
-bc. rails g vulcanize complete_passenger_mysql
+bc. rubber vulcanize complete_passenger_mysql
 
 For non-rails projects, there is a convenience script bundled with the gem:
 
-bc. vulcanize complete_passenger_mysql
+bc. rubber vulcanize complete_passenger_mysql
 
 The complete_passenger_mysql generator gives you a deployment setup which includes passenger, apache, haproxy, mysql (automatic master/slave replication if you create other instances in the mysql_slave role) monit and munin.
 
