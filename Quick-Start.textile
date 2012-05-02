@@ -2,9 +2,12 @@ You can follow these steps to create a demo app on a single instance
 
 h3. Create a simple rails project
 
-bc. rails new rubbertest
+bc. rails new rubbertest -d postgresql
 cd rubbertest
 rails g scaffold post title:string body:text
+
+Make sure the asset pipeline will compile by adding the following to your Gemfile
+bc. gem 'therubyracer', :group => :assets
 
 h3. Install rubber
 
