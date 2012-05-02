@@ -99,3 +99,14 @@ cap rubber:bootstrap
 cap deploy
 
 Note the separate instances for postgresql masters and slaves - rubber automatically sets up replication for any new slave that gets created, though I leave it up to your application code to determine how to load balance.
+
+h3.  Making things quicker
+
+If you are building staging instances a lot, or even just building many instances of a similar type (app servers, resque workers), you can bundle an existing instance as a starting point for subsequent creates.  Simply create your instance with the roles that you are happy with, do a rubber:bundle, record the AMI it reports at the end, and use that AMI for the image_id in rubber.yml
+
+bc. ALIAS=app01 ROLES=app cap rubber:create
+FILTER=app01 cap rubber:bundle
+# add AMI to rubber.yml: cloud_providers -> aws -> image_id
+# If you want this to be specific to the app role, you can use a role configuration override
+ALIAS=app02~app10 ROLES=app cap rubber:create # create 9 more app servers
+FILTER=app02~app10 ROLES=app cap rubber:bootstrap # bootstrap the 9 new app servers, way faster!
