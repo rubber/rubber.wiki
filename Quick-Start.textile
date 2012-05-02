@@ -7,6 +7,7 @@ cd rubbertest
 rails g scaffold post title:string body:text
 
 Make sure the asset pipeline will compile by adding the following to your Gemfile
+
 bc. gem 'therubyracer', :group => :assets
 
 h3. Install rubber
