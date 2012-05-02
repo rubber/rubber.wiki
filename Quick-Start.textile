@@ -29,6 +29,8 @@ Edit config/rubber/rubber.yml.  To do a simple demo, you need real values for th
 * cloud_providers -> aws -> account
 * cloud_providers -> aws -> key_name
 * cloud_providers -> aws -> key_file
+* web_tools_user
+* web_tools_password
 
 See the [[FAQ]] if having connection issues.
 
@@ -68,7 +70,9 @@ bc. ALIAS=tools ROLES=web_tools cap rubber:create
 cap rubber:bootstrap
 cap deploy
 
-Now you can hit https://admin:mypassword@tools.foo.com:8443/ to see stats on all the servers in your cluster.  Note that clusters are isolated by RUBBER_ENV/RAILS_ENV, so don't expect to see your staging server's data in your production server's web admin.  If you only want a single production instance, you can add the web_tools role when creating that production instance.  As an additional benefit, monit and munin are configured to automatically send email to admin_email (rubber.yml) whenever anything interesting happens (restart of services, too much machine load, not enough disk space, etc).
+Now you can hit https://admin:sekret@tools.foo.com:8443/ to see stats on all the servers in your cluster.  Note that clusters are isolated by RUBBER_ENV/RAILS_ENV, so don't expect to see your staging server's data in your production server's web admin.  If you only want a single production instance, you can add the web_tools role when creating that production instance.  As an additional benefit, monit and munin are configured to automatically send email to admin_email (rubber.yml) whenever anything interesting happens (restart of services, too much machine load, not enough disk space, etc).
+
+Note that the full stack with all admin tools is pretty memory intensive (I blame java :), you you may need a m1.medium to be comfortable.  You can edit rubber.yml and set the staging_roles key to exclude the web_tools related roles if you don't want that overhead.  You could also edit the recipes to force the java daemons (graylog, elasticsearch, etc) to use less memory.
 
 h3. To add another app server to an existing deployment
 
