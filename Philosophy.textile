@@ -1,7 +1,7 @@
 Here are some of the core ideas behind rubber
 
 * Keep deployment as a first class citizen
-** Its files are close at hand, in the same tree as your application, so its easy to update.
+** Its files are close at hand, in the same tree as your application, so it's easy to update.
 ** Your deployment configuration gets version controlled
 ** Your configuration is centralized, and easily available inside your app as well as at deploy time
 * Flexible with sane defaults
