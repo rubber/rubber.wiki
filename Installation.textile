@@ -20,4 +20,4 @@ Edit config/rubber/rubber*.yml to add your settings.  You can edit or add to the
 
 You may also want to customize config/deploy.rb for your needs. The deployment scripts in config/deploy-MODULE.yml contain MODULE specific (mongrel, nginx, etc) scripts for deploying those pieces of your setup.
 
-To test that your transformations all work before deploying, you can run "rake rubber:config" in a development env.  This will transform all your rubber config files into RAILS_ROOT/tmp/rubber as if it were "/" on your remote servers.
+To test that your transformations all work before deploying, you can run "cap rubber:config" in a development env.  This will transform all your rubber config files into RAILS_ROOT/tmp/rubber as if it were "/" on your remote servers.
