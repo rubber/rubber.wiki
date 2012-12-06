@@ -1,7 +1,7 @@
 h1. Articles
 
 * "Railscasts episode on rubber":http://railscasts.com/episodes/347-rubber-and-amazon-ec2 (now free thanks to "backupify":http://backupify.com)
-* "Intro to rubber in the Scaling Rails series on Envy Labs":http://blog.envylabs.com/2009/11/scaling-rails-part-3/
+* "Intro to rubber in the Scaling Rails series on Envy Labs":http://blog.envylabs.com/2009/11/scaling-rails-part-3/ (Not available anymore)
 * "NH ruby group presentation on rubber":http://blog.zerosum.org/2009/11/17/ec2-deployment-with-rubber
 * "Rubber mentioned in the RailsEnvy podcast":http://railsenvy.com/2009/09/23/episode-093
 * "Rubber mentioned in the Ruby5 podcast":http://ruby5.envylabs.com/episodes/13-episode-12-september-22-2009
