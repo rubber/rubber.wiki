@@ -3,7 +3,7 @@ This is the current list of capistrano commands for a rubber instance vulcanized
 
 <pre>
 <code>
-cap rubber:add_role                        # Adds the given ROLES to the...
+cap rubber:add_role                        # Adds the given ROLES to the instance named ALIAS
 cap rubber:bootstrap                       # Bootstraps instances by setting timezone, installing packages and gems
 cap rubber:bundle                          # Back up and register an image of the running instance
 cap rubber:config                          # Configures the deployed rails application by running the rubber configuration process
