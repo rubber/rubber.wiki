@@ -3,6 +3,12 @@ This is the current list of capistrano commands for a rubber instance vulcanized
 
 <pre>
 <code>
+cap rubber:add_role                        # Adds the given ROLES to the...
+cap rubber:bootstrap                       # Bootstraps instances by setting timezone, installing packages and gems
+cap rubber:bundle                          # Back up and register an image of the running instance
+cap rubber:config                          # Configures the deployed rails application by running the rubber configuration process
+cap rubber:create                          # Create a new EC2 instance with the given ALIAS and ROLES
+cap rubber:create_staging                  # Convenience task for creating a staging instance for the given RUBBER_ENV/RAILS_ENV.
 cap rubber:describe                        # List all your EC2 instances
 cap rubber:describe_bundles                # Describes all your own image bundles
 cap rubber:describe_security_groups        # Describes the network security groups
@@ -16,6 +22,8 @@ cap rubber:destroy_bundle                  # De-register and Destroy the image f
 cap rubber:destroy_staging                 # Destroy the staging instance for the given RUBBER_ENV
 cap rubber:destroy_static_ip               # Deallocates the given static ip
 cap rubber:destroy_volume                  # Shows the configured persistent volumes
+cap rubber:detach_volume                   # Detaches the configured persistent volumes
+cap rubber:export_dns_records              # Exports dns records from your provider into the format readable by rubber in rubber-dns.yml
 cap rubber:haproxy:reload                  # Reloads the haproxy web server
 cap rubber:haproxy:restart                 # Restarts the haproxy server
 cap rubber:haproxy:start                   # Starts the haproxy server
@@ -38,6 +46,7 @@ cap rubber:mysql:custom_install_munin      # Installs some extra munin graphs
 cap rubber:mysql:restart                   # Restarts the mysql daemons
 cap rubber:mysql:start                     # Starts the mysql daemons
 cap rubber:mysql:stop                      # Stops the mysql daemons
+cap rubber:reboot                          # Reboot the EC2 instance for the given ALIAS
 cap rubber:refresh                         # Refresh the host data for a EC2 instance with the given ALIAS. This is useful to run when rubber:create fails after instance creation
 cap rubber:remove_role                     # Removes the given ROLES from the instance named ALIAS
 cap rubber:set_timezone                    # Set the timezone using the value of the variable named timezone.
