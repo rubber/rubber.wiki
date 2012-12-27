@@ -1,11 +1,11 @@
-This is the current list of capistrano commands for a rubber instance vulcanized with <code>complete_passenger_mysql</code>. You can  see this for your specific modules by typing:
- <code>cap -T | grep rubber</code>
+This is the current list of capistrano commands for a rubber instance vulcanized with `complete_passenger_mysql`. You can  see this for your specific modules by typing:
+ `cap -T | grep rubber`.
 
-<pre>
-<code>
+```shell
 cap rubber:add_role                        # Adds the given ROLES to the instance named ALIAS
 cap rubber:bootstrap                       # Bootstraps instances by setting timezone, installing packages and gems
 cap rubber:bundle                          # Back up and register an image of the running instance
+cap rubber:cancel_spot_instances_request   # Cancel the spot instances request for the given id
 cap rubber:config                          # Configures the deployed rails application by running the rubber configuration process
 cap rubber:create                          # Create a new EC2 instance with the given ALIAS and ROLES
 cap rubber:create_staging                  # Convenience task for creating a staging instance for the given RUBBER_ENV/RAILS_ENV.
@@ -65,5 +65,4 @@ cap rubber:update                          # Update to the newest versions of al
 cap rubber:update_gems                     # Upgrade to the newest versions of all rubygems.
 cap rubber:upgrade_packages                # Upgrade to the newest versions of all Ubuntu packages.
 cap shell                                  # Begin an interactive Capistrano ...
-</code>
-</pre>
+```
