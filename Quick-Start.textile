@@ -24,7 +24,7 @@ This should work for non-rails projects as well, though you'll likely need to do
 
 The complete_passenger_postgresql generator gives you a deployment setup which includes passenger, apache, haproxy, postgresql (automatic master/slave replication if you create other instances in the postgresql_slave role) monit, collectd+graphite and graylog.
 
-Note that if you don't use a complete_* recipe, your app may not respond to http requests. ("see this issue":https://github.com/wr0ngway/rubber/issues/259 for more info)
+Note that if you don't use a complete_* recipe, your app may not respond to http requests. (see "this issue":https://github.com/wr0ngway/rubber/issues/259 for more info)
 
 h3. Configure rubber
 
