@@ -7,6 +7,7 @@ h1. Articles
 * "Rubber mentioned in the Ruby5 podcast":http://ruby5.envylabs.com/episodes/13-episode-12-september-22-2009
 * "Rubber walkthrough with passenger":http://blog.eizesus.com/2009/3/deploying-ruby-on-rails-on-ec2-using-rubber
 * "rails + rubber + github + amazon ec2 free tier step by step":http://ilakeruby.blogspot.com/2011/04/rails-rubber-github-amazon-free-tier.html
+* "Rubber AWS deploy":https://github.com/willkoehler/docs/blob/master/rubber_v2.2.2/rubber_aws_deploy.md
 
 h1. Testimonials
 
