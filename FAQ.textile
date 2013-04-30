@@ -17,11 +17,11 @@ Another problem I've seen is for people that have many keys in their ssh-agent. 
 
 h3. Host is not found
 
-Running "cap rubber:create" with add to the instances-`*.yml a structure with the roles and information about the newly created instance. This file, however, needs to be updated on your SCM if that's the configured deploy method. Failing to do that will have a local instances-`*.yml version that differs from the one on the host, bringing the "Host XXX is not fount". To fix it, just commit and update your SCM version with the changes on the file.
+Running "cap rubber:create" with add to the instance-`*.yml a structure with the roles and information about the newly created instance. This file, however, needs to be updated on your SCM if that's the configured deploy method. Failing to do that will have a local instance-`*.yml version that differs from the one on the host, bringing the "Host XXX is not fount". To fix it, just commit and update your SCM version with the changes on the file.
 
 h3. My main app depends on another one to work. How would I accomplish it with Rubber?
 
-Rubber is fairly separated from the app itself, so you could reuse its instances-*.yml and configuration files for setting up your other app. 
+Rubber is fairly separated from the app itself, so you could reuse its instance-*.yml and configuration files for setting up your other app. 
 
 First, make sure the second app is Capistrano ready and using a Gemfile, where you'd add the Rubber gem. The next step is to initialize Rubber but setting its root to your other app's location. That will bring all of Rubber goodness to the next codebase reusing your already tested configuration. You can accomplish this by updating your Capfile like this:
 
@@ -70,7 +70,7 @@ Next, if you've already created some instances and want to add new roles to them
 cap rubber:add_role
 ```
 
-It'll ask for your alias name and which roles to add. This will update your instances-`*.yml file with the new structure. 
+It'll ask for your alias name and which roles to add. This will update your instance-`*.yml file with the new structure. 
 
 Now you just need to instruct Rubber to upload and update the new configuration files by bootstrapping your needed instances:
 
