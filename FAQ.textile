@@ -6,6 +6,15 @@ Note that capistrano needs both a public and private key file in the same direct
 
 Alternatively, one can leave ec2_key_file unset and use ssh-add or edit ~/.ssh/config to add your ec2 key to the set used to authenticate with.
 
+h3. SSH still won't connect, what else can I try?
+
+What does your cloud_providers -> aws -> key_file look like in rubber.yml?  The default is:
+key_file: "#{Dir[(File.expand_path('~') rescue '/root') + '/.ec2/*' + cloud_providers.aws.key_name].first}"
+
+Which would not match a keyfile that ends in a .pem extension.  
+
+Another problem I've seen is for people that have many keys in their ssh-agent.  By default, an ubuntu instance only allows a few attempts before failing, so if you have many keys, it tries them serially and will fail before reaching the right one.  You can clear out your keys with "ssh-add -D"
+
 h3. Host is not found
 
 Running "cap rubber:create" with add to the instances-`*.yml a structure with the roles and information about the newly created instance. This file, however, needs to be updated on your SCM if that's the configured deploy method. Failing to do that will have a local instances-`*.yml version that differs from the one on the host, bringing the "Host XXX is not fount". To fix it, just commit and update your SCM version with the changes on the file.
@@ -44,15 +53,6 @@ Next, you need to setup your config/deploy.rb to bring the Rubber tasks. You cou
 After that, you could just "cap rubber:bootstrap" to setup the main folder structure and then the regular "cap deploy". All FILTER and FILTER_ROLES will work as expected, reusing any nodes you'd already created. 
 
 Be sure to configure your Web servers conf files to point to this second app structure so it'll be replicated on each instance you need.
-
-h3. SSH still won't connect, what else can I try?
-
-What does your cloud_providers -> aws -> key_file look like in rubber.yml?  The default is:
-key_file: "#{Dir[(File.expand_path('~') rescue '/root') + '/.ec2/*' + cloud_providers.aws.key_name].first}"
-
-Which would not match a keyfile that ends in a .pem extension.  
-
-Another problem I've seen is for people that have many keys in their ssh-agent.  By default, an ubuntu instance only allows a few attempts before failing, so if you have many keys, it tries them serially and will fail before reaching the right one.  You can clear out your keys with "ssh-add -D"
 
 h3. How do I access the same configuration values I use in my config templates in my application.
 
