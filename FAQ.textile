@@ -8,20 +8,25 @@ Alternatively, one can leave ec2_key_file unset and use ssh-add or edit ~/.ssh/c
 
 h3. Host is not found
 
-Running "cap rubber:create" with add to the instances-*.yml a structure with the roles and information about the newly created instance. This file, however, needs to be updated on your SCM if that's the configured deploy method. Failing to do that will have a local instances-*.yml version that differs from the one on the host, bringing the "Host XXX is not fount". To fix it, just commit and update your SCM version with the changes on the file.
+Running "cap rubber:create" with add to the instances-`*.yml a structure with the roles and information about the newly created instance. This file, however, needs to be updated on your SCM if that's the configured deploy method. Failing to do that will have a local instances-`*.yml version that differs from the one on the host, bringing the "Host XXX is not fount". To fix it, just commit and update your SCM version with the changes on the file.
 
 h3. My main app depends on another one to work. How would I accomplish it with Rubber?
 
-Rubber is fairly separated from the app itself, so you could reuse it's instances-*.yml and configuration files for setting up your other app. 
+Rubber is fairly separated from the app itself, so you could reuse its instances-*.yml and configuration files for setting up your other app. 
 
-First, make sure the second app is Capistrano ready and using a Gemfile, where you'd add the Rubber gem. The next step is to initialize Rubber here, but setting its root to your other app location, so it'll brings all of Rubber goodness. You can accomplish that by updating your Capfile like this:
+First, make sure the second app is Capistrano ready and using a Gemfile, where you'd add the Rubber gem. The next step is to initialize Rubber but setting its root to your other app's location. That will bring all of Rubber goodness to the next codebase reusing your already tested configuration. You can accomplish this by updating your Capfile like this:
 
 ```ruby
 load 'deploy'
 # Uncomment if you are using Rails' asset pipeline
 # load 'deploy/assets'
+
+
+#*** STARTS RUBBER CONFIGURATION
+
 env = ENV['RUBBER_ENV'] ||= (ENV['RAILS_ENV'] || 'production')
-root = File.expand_path(File.dirname(__FILE__) + '/../salamanca')
+# Adjust this line to fit your main app location. The line below would create a "../other_app" one.
+root = File.expand_path(File.dirname(__FILE__) + '/../other_app')
 
 # this tries first as a rails plugin then as a gem
 require 'rubber'
@@ -29,14 +34,16 @@ require 'rubber'
 Rubber::initialize(root, env)
 require 'rubber/capistrano'
 
+#*** FINISHES RUBBER CONFIGURATION
+
 load 'config/deploy' # remove this line to skip loading any of the default tasks
 ```
 
-Next, you can setup your config/deploy.rb file by copying the contents that make sense from your main app's config/deploy.rb. You could use the same code but make sure it complies to your needs. Be sure to set up your "application" and "deploy_to" to the values that refer to your own app. 
+Next, you need to setup your config/deploy.rb to bring the Rubber tasks. You could start by copying the contents that make sense from your main app's config/deploy.rb. Is certainly possible to copy the same code but make sure it complies to your needs. Be sure to set up your "application" and "deploy_to" to the values that refer to this second app since they are the ones that Rubber will use to create the folder structure.
 
-After that, you could just "cap rubber:bootstrap" to setup the main folder structure and then the regular "cap deploy". All FILTER and FILTER_ROLES will work as expected. 
+After that, you could just "cap rubber:bootstrap" to setup the main folder structure and then the regular "cap deploy". All FILTER and FILTER_ROLES will work as expected, reusing any nodes you'd already created. 
 
-Be sure to configure your Web servers conf files to point to that structure so it'll be replicated on each instance you need.
+Be sure to configure your Web servers conf files to point to this second app structure so it'll be replicated on each instance you need.
 
 h3. SSH still won't connect, what else can I try?
 
