@@ -54,6 +54,30 @@ After that, you could just "cap rubber:bootstrap" to setup the main folder struc
 
 Be sure to configure your Web servers conf files to point to this second app structure so it'll be replicated on each instance you need.
 
+h3. I've already vulcanize my app with a template but just noticed I'd need another one. What can I do?
+
+Rubber has been built to allow multiple types of configurations. It's fairly common to start with a complete_* template and then another one in top of it that suits your needs (memcached for example). To accomplish this, you could follow this set of instructions:
+
+First, add the new configuration files to your app
+
+```ruby
+rubber vulcanize OTHER_TEMPLATE
+```
+
+Next, if you've already created some instances and want to add new roles to them, there's a handy task that accomplishes that:
+
+```ruby
+cap rubber:add_role
+```
+
+It'll ask for your alias name and which roles to add. This will update your instances-`*.yml file with the new structure. 
+
+Now you just need to instruct Rubber to upload and update the new configuration files by bootstrapping your needed instances:
+
+```ruby
+cap rubber:bootstrap
+```
+
 h3. How do I access the same configuration values I use in my config templates in my application.
 
 Rubber sets up RUBBER_CONFIG/RUBBER_INSTANCE global variables within a rails initializer.  If installed as a gem, you'll need to add a "config.gem 'rubber'" to get the initializer to load.  See [[Configuration]] for more details.
