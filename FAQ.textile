@@ -50,6 +50,14 @@ load 'config/deploy' # remove this line to skip loading any of the default tasks
 
 Next, you need to setup your config/deploy.rb to bring the Rubber tasks. You could start by copying the contents that make sense from your main app's config/deploy.rb. Is certainly possible to copy the same code but make sure it complies to your needs. Be sure to set up your "application" and "deploy_to" to the values that refer to this second app since they are the ones that Rubber will use to create the folder structure.
 
+Due to the way rubber loads instance data when transforming configuration files during a deploy, you will need to either select cloud storage or cloud table storage as your instance_storage in rubber.yml. In your secondary app, be sure to configure this variable to be the exact same as the variable in your main app. You will also want to configure the following variables in your secondary app's rubber.yml:
+
+* app_name
+* cloud_providers/aws/access_key
+* cloud_providers/aws/secret_access_key
+* cloud_providers/aws/account
+* cloud_providers/aws/backup_bucket
+
 After that, you could just "cap rubber:bootstrap" to setup the main folder structure and then the regular "cap deploy". All FILTER and FILTER_ROLES will work as expected, reusing any nodes you'd already created. 
 
 Be sure to configure your Web servers conf files to point to this second app structure so it'll be replicated on each instance you need.
