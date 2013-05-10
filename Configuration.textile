@@ -38,7 +38,17 @@ roles:
 
 Then if your code is running on host 'somehost', RUBBER_CONFIG.foo will have a value of 'differenthost', whilst running on any other host it would have a value of 'bar'.  Likewise for roles, if running on a machine in role 'somerole', then its value will be 'differentrole'.  If 'somehost' also happens to be in role 'somerole', the host override wins, and the value would be 'differenthost'
 
-If using rubber as a plugin in rails, these variables will be available by default.  If running rubber as a gem in rails, you'll need to add a "config.gem 'rubber'" to your environment.rb.  If not running in rails, you'll need to add code to your application initializer that is similar to what the rails initializer does:
+h4. Rails 3.x+
+
+The RUBBER_CONFIG variable is available as long as Rubber is in your Gemfile.
+
+h4. Rails 2.x
+
+If using rubber as a plugin in Rails 2.x, these variables will be available by default.  If running rubber as a gem in Rails 2.x, you'll need to add a "config.gem 'rubber'" to your environment.rb.
+
+h4. Non-Rails Frameworks
+
+If not running in Rails, you'll need to add code to your application initializer that is similar to what the Rails initializer does:
 
 bc. require "rubber"
 Rubber::initialize(RAILS_ROOT, RAILS_ENV)
