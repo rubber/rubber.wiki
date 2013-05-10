@@ -40,11 +40,11 @@ Then if your code is running on host 'somehost', RUBBER_CONFIG.foo will have a v
 
 h4. Rails 3.x+
 
-The RUBBER_CONFIG variable is available as long as Rubber is in your Gemfile.
+If Rubber is in your Gemfile, these variables will be available.
 
 h4. Rails 2.x
 
-If using rubber as a plugin in Rails 2.x, these variables will be available by default.  If running rubber as a gem in Rails 2.x, you'll need to add a "config.gem 'rubber'" to your environment.rb.
+If using Rubber as a plugin in Rails 2.x, these variables will be available by default.  If running rubber as a gem in Rails 2.x, you'll need to add a "config.gem 'rubber'" to your environment.rb.
 
 h4. Non-Rails Frameworks
 
