@@ -126,6 +126,68 @@ cloud_providers:
 
 ## DNS
 
+A DNS provider is used for managing host records from within Rubber.  Rubber makes use of [fog](https://github.com/fog/fog) for its supported DNS providers and thus theoretically all providers fog supports, rubber equally supports.  In practice, sometimes a provider needs additional work to be fully supported in rubber.  If you come across one, please [file an issue](https://github.com/rubber/rubber/issues).
+
 ### Route 53
 
+[Route53](http://aws.amazon.com/route53/) is the DNS portion of Amazon's AWS suite of services.  It's enabled with:
+
+`dns_provider: aws`
+
+Its required configuration is:
+
+```
+dns_providers:
+  aws:
+    access_key: "#{cloud_providers.aws.access_key}"
+    access_secret: "#{cloud_providers.aws.secret_access_key}"
+```
+
+As a convenience, the above configuration references the already configured values assuming you're already using EC2 or S3.  If you're not using either service, you'll need to update the above values with your AWS access key and AWS secret access key.
+
 ### Zerigo
+
+[Zerigo](http://www.zerigo.com/) is a cloud computing company that had its start with its flagship DNS service.  It's enabled with:
+
+`dns_provider: zerigo`
+
+Its required configuration is:
+
+```
+dns_providers:
+  zerigo:
+    email: your_zerigo_account_email_address
+    token: your_zerigo_api_token
+```
+
+### DynDNS
+
+[DynDNS](http://dyn.com/) is a premium DNS service that offers many performance benefits over other providers.  It's enabled with:
+
+`dns_provider: dyndns`
+
+Its required configuration is:
+
+```
+dns_providers:
+  dyndns:
+    user: your_dyndns_username
+    password: your_dyndns_password
+```
+
+There is one optional configuration item, as well: the `update_url`, which defaults to the template URL `https://members.dyndns.org/nic/update?hostname=%host%&myip=%ip%`.
+
+### Nettica
+
+[Nettica](http://www.nettica.com/) provides a low latency DNS service with fast updates.  It's enabled with:
+
+`dns_provider: nettica`
+
+Its required configuration is:
+
+```
+dns_providers:
+  nettica:
+    user: your_nettica_username
+    password: your_nettica_password
+```
