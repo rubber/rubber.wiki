@@ -44,7 +44,7 @@ cloud_providers:
     cert_file: "#{Dir[(File.expand_path('~') rescue '/root') + '/.ec2_your_app/cert-*'].first}"
 ```
 
-It has optional configuration items as well, each of which may be overridden on a per-host basis, including region, availability_zone, image_type, and image_id.  Please see the [sample rubber.yml](https://github.com/rubber/rubber/blob/master/templates/base/config/rubber/rubber.yml#L43) for an annotated list.
+The EC2 provider has optional configuration items as well, each of which may be overridden on a per-host basis, including region, availability_zone, image_type, and image_id.  Please see the [sample rubber.yml](https://github.com/rubber/rubber/blob/master/templates/base/config/rubber/rubber.yml#L43) for an annotated list of example attributes.
 
 ### Digital Ocean
 
@@ -68,7 +68,7 @@ cloud_providers:
 
 NB: You do not need to have your SSH key created in Digital Ocean first.  Part of the server creation process on rubber's end is to create the key if necessary.  Although if you do have the key already created in your account, that's fine too.  In both cases you do need to have the private and public key files stored on your local machine so rubber can access them.
 
-This provider has optional configuration items as well, including region, image_id, and image_type.  If you're coming from EC2, note that there is currently no equivalent to availability_zone for DigitalOcean: each region is its own data center.  Please see the [sample rubber.yml](https://github.com/rubber/rubber/blob/master/templates/base/config/rubber/rubber.yml#L102) for an annotated list of example attributes.
+The DigitalOcean provider has optional configuration items as well, each of which may be overridden on a per-host basis, including region, image_type, and image_id.  If you're coming from EC2, note that there is currently no equivalent to availability_zone for DigitalOcean: each region is its own data center.  Please see the [sample rubber.yml](https://github.com/rubber/rubber/blob/master/templates/base/config/rubber/rubber.yml#L102) for an annotated list of example attributes.
 
 ## Storage
 
