@@ -62,13 +62,49 @@ cloud_providers:
     client_key: your_digital_ocean_client_key
     api_key: your_digital_ocean_api_key
     key_name: your_ssh_key_name
-    key_dir: "#{(File.expand_path('~') rescue '/root') + '/.ec2_your_app' }"
+    key_dir: "#{(File.expand_path('~') rescue '/root') + '/.rubber_your_app' }"
     key_file: "#{Dir[key_dir + '/*' + key_name].first}"
 ```
 
 NB: You do not need to have your SSH key created in Digital Ocean first.  Part of the server creation process on rubber's end is to create the key if necessary.  Although if you do have the key already created in your account, that's fine too.  In both cases you do need to have the private and public key files stored on your local machine so rubber can access them.
 
 The DigitalOcean provider has optional configuration items as well, each of which may be overridden on a per-host basis, including region, image_type, and image_id.  If you're coming from EC2, note that there is currently no equivalent to availability_zone for DigitalOcean: each region is its own data center.  Please see the [sample rubber.yml](https://github.com/rubber/rubber/blob/master/templates/base/config/rubber/rubber.yml#L102) for an annotated list of example attributes.
+
+Finally, note that DigitalOcean does not have an account-wide firewall like EC2's security groups.  As a result, Rubber reimplements security groups as a set of iptables rules on your DigitalOcean server.  This means you can still set up rules declaratively in your Rubber configuration.  But, the corollary is any changes you make manually to your iptables configuration on a server is likely to be lost.  Rubber cannot merge existing iptables rules with its own and thus expects to manage all of them.
+
+### Generic
+
+Sometimes you need to use rubber with a provider that doesn't offer an API (e.g., using dedicated hardware) or an API that rubber doesn't currently support.  In these cases, you can use our generic provider.  Naturally you can't use the server management facilities in rubber, but you can deploy and manage your role-based configurations.  You'll also be able to interface with non-computer providers, so your backups will still push to S3 if you have that configured.
+
+In order to support generic server configurations, Rubber needs to make some assumptions about your computing environment.  If your environment doesn't match these criteria there's a very good chance this provider simply won't work.  The prerequisites are:
+
+* You must be running Ubuntu (Debian might work, but it's untested).
+* You must be running an SSH server.
+* Your SSH server must allow root logins (key-based only).
+* Your user account must have sudo access.
+* Your user account must accept key-based SSH authentication using your configured key file.
+
+You can enable this provider with:
+
+`cloud_provider: generic`
+
+Its required configuration is:
+
+```
+cloud_providers:
+  generic:
+    key_file: "#{Dir[(File.expand_path('~') rescue '/root') + '/.rubber_your_app/*.pem'].first}"
+```
+
+You will also need to set the Capistrano `:initial_ssh_user` value to be the name of your user account with sudo access.  Keep in mind this account must be able to do key-based authentication with the configured key file.  You can configure Capistrano like so:
+
+```
+# config/deploy.rb
+
+set :initial_ssh_user, 'your_user'
+```
+
+Finally, note that once set up, this server will be configured similarly to other providers that Rubber interfaces with.  Namely, your root account will be enabled and can be logged into remotely using the configured key file.  Also, Rubber manages its security groups configuration through iptables rules.  You should no longer use iptables directly, but rather set up security group configuration rules in your rubber configuration.  Rubber cannot merge security group rules and thus expects to manage all of them.
 
 ## Storage
 
