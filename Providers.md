@@ -44,6 +44,8 @@ cloud_providers:
     cert_file: "#{Dir[(File.expand_path('~') rescue '/root') + '/.ec2_your_app/cert-*'].first}"
 ```
 
+It has optional configuration items as well, each of which may be overridden on a per-host basis, including region, availability_zone, image_type, and image_id.  Please see the [sample rubber.yml](https://github.com/rubber/rubber/blob/master/templates/base/config/rubber/rubber.yml#L43) for an annotated list.
+
 ### Digital Ocean
 
 ## Storage
