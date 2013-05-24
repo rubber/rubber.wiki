@@ -26,7 +26,7 @@ NB: While we try to maintain a common configuration for each provider, the value
 
 ### EC2
 
-EC2 is enabled by using:
+[EC2](http://aws.amazon.com/ec2/) is the cloud computing portion of Amazon's AWS suite of services.  It's enabled by using:
 
 `cloud_provider: aws`
 
@@ -47,6 +47,28 @@ cloud_providers:
 It has optional configuration items as well, each of which may be overridden on a per-host basis, including region, availability_zone, image_type, and image_id.  Please see the [sample rubber.yml](https://github.com/rubber/rubber/blob/master/templates/base/config/rubber/rubber.yml#L43) for an annotated list.
 
 ### Digital Ocean
+
+[DigitalOcean](https://www.digitalocean.com/) is a cloud computing provider that uses SSD-backed instances and offers a wide arrange of server configuration types.  It does not offer a full suite of services like AWS, but it can be substantially cheaper and faster than EC2 for certain server loads.
+
+It's enabled by using:
+
+`cloud_provider: digital_ocean`
+
+Its required configuration is:
+
+```
+cloud_providers:
+  digital_ocean:
+    client_key: your_digital_ocean_client_key
+    api_key: your_digital_ocean_api_key
+    key_name: your_ssh_key_name
+    key_dir: "#{(File.expand_path('~') rescue '/root') + '/.ec2_your_app' }"
+    key_file: "#{Dir[key_dir + '/*' + key_name].first}"
+```
+
+NB: You do not need to have your SSH key created in Digital Ocean first.  Part of the server creation process on rubber's end is to create the key if necessary.  Although if you do have the key already created in your account, that's fine too.  In both cases you do need to have the private and public key files stored on your local machine so rubber can access them.
+
+This provider has optional configuration items as well, including region, image_id, and image_type.  If you're coming from EC2, note that there is currently no equivalent to availability_zone for DigitalOcean: each region is its own data center.  Please see the [sample rubber.yml](https://github.com/rubber/rubber/blob/master/templates/base/config/rubber/rubber.yml#L102) for an annotated list of example attributes.
 
 ## Storage
 
