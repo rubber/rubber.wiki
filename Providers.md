@@ -39,9 +39,9 @@ cloud_providers:
     secret_access_key: "YOUR_AWS_SECRET_ACCESS_KEY"
     account: 123456789
     key_name: your_ssh_keypair_name
-    key_file: "#{Dir[(File.expand_path('~') rescue '/root') + '/.ec2_your_app/*' + cloud_providers.aws.key_name + '.pem'].first}"
-    pk_file: "#{Dir[(File.expand_path('~') rescue '/root') + '/.ec2_your_app/pk-*'].first}"
-    cert_file: "#{Dir[(File.expand_path('~') rescue '/root') + '/.ec2_your_app/cert-*'].first}"
+    key_file: "#{Dir[(File.expand_path('~') rescue '/root') + '/.rubber_your_app/*' + cloud_providers.aws.key_name + '.pem'].first}"
+    pk_file: "#{Dir[(File.expand_path('~') rescue '/root') + '/.rubber_your_app/pk-*'].first}"
+    cert_file: "#{Dir[(File.expand_path('~') rescue '/root') + '/.rubber_your_app/cert-*'].first}"
 ```
 
 The EC2 provider has optional configuration items as well, each of which may be overridden on a per-host basis, including region, availability_zone, image_type, and image_id.  Please see the [sample rubber.yml](https://github.com/rubber/rubber/blob/master/templates/base/config/rubber/rubber.yml#L43) for an annotated list of example attributes.
@@ -108,7 +108,21 @@ Finally, note that once set up, this server will be configured similarly to othe
 
 ## Storage
 
+A storage provider corresponds to a remote data store that you read and write files or objects from.  E.g., S3 is Amazon's storage provider, part of the larger AWS suite of services.
+
+Rubber uses the storage provider for various utility operations.  The most common case is storing off-server backups.  The storage provider is optional, but not having it configured will disable certain Rubber features.
+
 ### S3
+
+[S3](http://aws.amazon.com/s3/) is the cloud computing portion of Amazon's AWS suite of services.  It's enabled simply by configuring your AWS credentials.  If you're already using the EC2 compute provider, there is no additional work necessary.  Otherwise, your configuration should look like:
+
+```
+cloud_providers:
+  aws:
+    access_key: "YOUR_AWS_ACCESS_KEY"
+    secret_access_key: "YOUR_AWS_SECRET_ACCESS_KEY"
+    account: 123456789
+```
 
 ## DNS
 
