@@ -106,6 +106,26 @@ set :initial_ssh_user, 'your_user'
 
 Finally, note that once set up, this server will be configured similarly to other providers that Rubber interfaces with.  Namely, your root account will be enabled and can be logged into remotely using the configured key file.  Also, Rubber manages its security groups configuration through iptables rules.  You should no longer use iptables directly, but rather set up security group configuration rules in your rubber configuration.  Rubber cannot merge security group rules and thus expects to manage all of them.
 
+### Vagrant
+
+[Vagrant](http://www.vagrantup.com/) is a great tool for automating the creation of virtual machines.  It is most often used for testing out development or staging environments.  Rubber ships with a [Vagrant plugin](https://github.com/rubber/rubber/wiki/Running-with-vagrant) that allows it to be used as a Vagrant provisioner.  Used in tandem, they allow you to quickly bring up and bootstrap a virtual machine to test out your Rubber configuration and your application.
+
+You can enable this provider with:
+
+`cloud_provider: vagrant`
+
+Vagrant has no required configuration, but as of Rubber 2.5.0 there's a quirk of Rubber where it expects a cloud provider to have configuration.  In order to satisfy Rubber until that's resolved, you'll need to specify a dummy configuration:
+
+```
+cloud_providers:
+  vagrant:
+    # Rubber assumes every cloud provider has configuration.  Vagrant really doesn't need anything, but until the core
+    # of Rubber handles that, just set a dummy value.
+    dummy: true
+```
+
+The `vagrant` cloud provider is a specialization of the `generic` provider, where we already know the instance's IP configuration.  Please review the docs on the [generic provider](https://github.com/rubber/rubber/wiki/Providers#generic) for any caveats you should be aware of.
+
 ## Storage
 
 A storage provider corresponds to a remote data store that you read and write files or objects from.  E.g., S3 is Amazon's storage provider, part of the larger AWS suite of services.
