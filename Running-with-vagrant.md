@@ -18,3 +18,45 @@ You should see an entry for 'rubber' along with the version number.  Note that t
 
 We try to provider sane defaults for everything.  If you don't configure anything, by default Rubber will run in the 'vagrant' RUBBER_ENV/RAILS_ENV and will configure your instance to whatever you have set up for the `staging_roles` value in your project's base Rubber configuration.  However, if you'd like to customize your configuration, you can.
 
+The simplest configuration is for a single VM.  In that case, you can configure Rubber at a top level in your Vagrantfile:
+
+```
+config.vm.network :private_network, ip: "192.168.70.10"
+
+config.vm.provision :rubber do |rubber|
+  rubber.rubber_env = 'staging'
+  rubber.roles = 'postgresql_master,db:primary=true'
+end
+```
+
+You can also configure Rubber for a multi-VM setup.  In this case, you need to configure Rubber on a per-VM basis.  This does mean you'll end up with some configuration that appears to be duplicate, like setting `rubber_env` for each host.  But that's because there's no way to merge a top-level config with a per-VM config.  This does free you up to configure multiple VMs in different environments however.  A two node cluster configuration might look like:
+
+```
+config.vm.define :db do |db|
+  db.vm.network :private_network, ip: "192.168.70.10"
+
+  db.vm.provision :rubber do |rubber|
+    rubber.rubber_env = 'staging'
+    rubber.roles = 'postgresql_master,db:primary=true'
+  end
+end
+
+config.vm.define :web do |web|
+  web.vm.network :private_network, ip: "192.168.70.11"
+
+  web.vm.provision :rubber do |rubber|
+    rubber.rubber_env = 'staging'
+    rubber.roles = 'web,app'
+  end
+end
+```
+
+NB: Rubber requires a private network to be configured for your VMs.  We do not support the older hostonly format.
+
+## Operation
+
+Once your configuration is set up, you can start your cluster simply with:
+
+`$ vagrant up`
+
+This will create your VMs and hook into Rubber so Rubber can bootstrap and deploy to the machines.  Once started, you can use Rubber to control and deploy to your cluster.  You're free to use the other Vagrant commands directly, but doing so may cause your instance file to fall out of date with Rubber.  E.g., `cap rubber:destroy` will both remove the VM from the instance file and shut down the VM, whereas `vagrant destroy` will only shut down the VM.  This is a limitation of the Vagrant provisioner API.  Where possible we synced Vagrant commands with the corresponding Rubber tasks.
