@@ -10,7 +10,7 @@ In order to use the Rubber provisioner, you need to first install the Rubber plu
 
 To verify the plugin installed correctly, you can run:
 
-`vagrant plugin list`
+`$ vagrant plugin list`
 
 You should see an entry for 'rubber' along with the version number.  Note that there's no requirement to keep this in sync with the version of Rubber you're using in your project.  However, if there are improvements or bug fixes made to the Vagrant hooks, you'll need to update the plugin.  Updating the plugin works the same way as installing it.  Just run `vagrant plugin install rubber` again.
 
