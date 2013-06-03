@@ -53,6 +53,12 @@ end
 
 NB: Rubber requires a private network to be configured for your VMs.  We do not support the older hostonly format.
 
+## Configuring Rubber
+
+Rubber includes a `vagrant` cloud provider that must be configured for your environment.  We generate a default environment override file when you `rubber vulcanize base` that handles the default of case of the Rubber environment being named 'vagrant'.  You can see this config in `config/rubber/rubber-vagrant-env.yml`.
+
+If none of that made sense, you may want to read up on [Rubber providers](https://github.com/rubber/rubber/wiki/Providers).
+
 ## Operation
 
 Once your configuration is set up, you can start your cluster simply with:
