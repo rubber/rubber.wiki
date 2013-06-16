@@ -48,7 +48,7 @@ The EC2 provider has optional configuration items as well, each of which may be 
 
 ### Digital Ocean
 
-[DigitalOcean](https://www.digitalocean.com/) is a cloud computing provider that uses SSD-backed instances and offers a wide arrange of server configuration types.  It does not offer a full suite of services like AWS, but it can be substantially cheaper and faster than EC2 for certain server loads.
+[DigitalOcean](https://www.digitalocean.com/?refcode=42cc8306a093) is a cloud computing provider that uses SSD-backed instances and offers a wide arrange of server configuration types.  It does not offer a full suite of services like AWS, but it can be substantially cheaper and faster than EC2 for certain server loads.
 
 It's enabled by using:
 
@@ -71,6 +71,8 @@ NB: You do not need to have your SSH key created in Digital Ocean first.  Part o
 The DigitalOcean provider has optional configuration items as well, each of which may be overridden on a per-host basis, including region, image_type, and image_id.  If you're coming from EC2, note that there is currently no equivalent to availability_zone for DigitalOcean: each region is its own data center.  Please see the [sample rubber.yml](https://github.com/rubber/rubber/blob/master/templates/base/config/rubber/rubber.yml#L102) for an annotated list of example attributes.
 
 Finally, note that DigitalOcean does not have an account-wide firewall like EC2's security groups.  As a result, Rubber reimplements security groups as a set of iptables rules on your DigitalOcean server.  This means you can still set up rules declaratively in your Rubber configuration.  But, the corollary is any changes you make manually to your iptables configuration on a server is likely to be lost.  Rubber cannot merge existing iptables rules with its own and thus expects to manage all of them.
+
+If you'd like to help the rubber project out, please use our [referral link](https://www.digitalocean.com/?refcode=42cc8306a093) when signing up for DigitalOcean.  The referral amounts aren't large, but they help us cover the costs of running the servers necessary to further develop the DigitalOcean support.
 
 ### Generic
 
