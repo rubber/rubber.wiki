@@ -14,6 +14,7 @@ Like capistrano, rubber is role based, so you can define a set of configuration 
 * [[Commands]]
 * [[FAQ]]
 * [[Upgrading]]
+* [[Troubleshooting]]
 * "Bugs":http://github.com/rubber/rubber/issues
 * "Discussion Group / Mailing list":http://groups.google.com/group/rubber-ec2
 * "IRC [#rubberec2 on freenode]":irc://irc.freenode.net/rubberec2
