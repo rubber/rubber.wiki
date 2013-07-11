@@ -59,6 +59,20 @@ Rubber includes a `vagrant` cloud provider that must be configured for your envi
 
 If none of that made sense, you may want to read up on [Rubber providers](https://github.com/rubber/rubber/wiki/Providers).
 
+## SSH key_file
+
+At the very least you need to declare the following in your *.yml.
+
+```
+cloud_providers:
+  vagrant:
+    dummy: true
+    key_name: insecure_private_key
+    key_file: '/home/dirk/.vagrant.d/insecure_private_key'
+```
+
+And you must generate a public key as described in the FAQ.
+
 ## Operation
 
 Once your configuration is set up, you can start your cluster simply with:
