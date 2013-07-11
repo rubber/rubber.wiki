@@ -66,7 +66,6 @@ At the very least you need to declare the following in your *.yml.
 ```
 cloud_providers:
   vagrant:
-    dummy: true
     key_name: insecure_private_key
     key_file: '/home/dirk/.vagrant.d/insecure_private_key'
 ```
