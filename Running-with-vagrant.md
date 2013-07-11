@@ -24,8 +24,13 @@ The simplest configuration is for a single VM.  In that case, you can configure 
 config.vm.network :private_network, ip: "192.168.70.10"
 
 config.vm.provision :rubber do |rubber|
-  rubber.rubber_env = 'staging'
+  rubber.rubber_env = 'vagrant'
+
+  # If you remove this line, the configured staging_roles will be used instead.
   rubber.roles = 'postgresql_master,db:primary=true'
+  
+  # Only necessary if you use RVM locally.
+  rubber.rvm_ruby_version = 'jruby-1.7.4'
 end
 ```
 
