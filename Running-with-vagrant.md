@@ -18,7 +18,7 @@ You should see an entry for 'rubber' along with the version number.  Note that t
 
 We try to provider sane defaults for everything.  If you don't configure anything, by default Rubber will run in the 'vagrant' RUBBER_ENV/RAILS_ENV and will configure your instance to whatever you have set up for the `staging_roles` value in your project's base Rubber configuration.  However, if you'd like to customize your configuration, you can.
 
-The simplest configuration is for a single VM.  In that case, you can configure Rubber at a top level in your Vagrantfile:
+The simplest configuration is for a single VM.  In that case, you can configure Rubber at a top level in your Vagrantfile (run vagrant init first to generate a Vagrantfile for your project, see [Vagrant Getting Started](http://docs.vagrantup.com/v2/getting-started/index.html) for details):
 
 ```
 config.vm.network :private_network, ip: "192.168.70.10"
