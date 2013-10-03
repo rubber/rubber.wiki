@@ -9,6 +9,7 @@ Like capistrano, rubber is role based, so you can define a set of configuration 
 * [[Configuration]]
 * [[Running with Vagrant]]
 * [[Providers]]
+* [[Multiple Ruby Support]]
 * [[Running]]
 * [[Extending]]
 * [[Commands]]
