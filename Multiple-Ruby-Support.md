@@ -23,3 +23,14 @@ end
 ```
 
 will use Ruby 2.0.0-p247 for that rsudo operations and any sub-shells spawned by any commands in that rsudo call.  When the `:env` value is omitted, the default Ruby version will be used, just as the case is with all previous versions of Rubber.
+
+## Limitations
+
+The multiple Ruby version support afforded by Rubber is designed to handle precisely two cases:
+
+- Easily installing multiple Ruby versions
+- Selectively picking a Ruby version to use in Capistrano tasks
+
+This is not intended to be a full-fledged replacement for RVM, rbenv, chruby, and others.  If you wish to install one of those on your remote server, you're welcome to do so.  However, Rubber will not rely on any of those environment management packages.  We used to rely on RVM and found it created too many conflicts with Rubber's management of the system.
+
+Having said that, usually all you need to do is modify the $PATH and place the Ruby version you'd like at the front.  Ultimately that's what Rubber is doing underneath the covers for the Capistrano operations.
