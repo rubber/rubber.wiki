@@ -10,6 +10,7 @@ Config files are just ERB templates.  There are some special variables that need
 | @group | The group the output file should have, e.g. "system" |
 | @perms | The permissions the output file should have, e.g. 0644 |
 | @additive | Sets transformation to be additive, only replaces between given delimiters, e.g. @additive = ["## start", "## end"] |
+| @skip | Skips file generation if the value is true |
 
 Of the above, the only variables that are required are @path or both of @read_cmd and @write_cmd
 
