@@ -83,4 +83,10 @@ Once your configuration is set up, you can start your cluster simply with:
 
 `$ vagrant up`
 
-This will create your VMs and hook into Rubber so Rubber can bootstrap and deploy to the machines.  Once started, you can use Rubber to control and deploy to your cluster.  You're free to use the other Vagrant commands directly, but doing so may cause your instance file to fall out of date with Rubber.  E.g., `cap rubber:destroy` will both remove the VM from the instance file and shut down the VM, whereas `vagrant destroy` will only shut down the VM.  This is a limitation of the Vagrant provisioner API.  Where possible we synced Vagrant commands with the corresponding Rubber tasks.
+This will create your VMs and hook into Rubber so Rubber can bootstrap and deploy to the machines.  Once started, you can use Rubber to control and deploy to your cluster.  You're free to use the other Vagrant commands directly, but doing so may cause your instance file to fall out of date with Rubber due to limitations of the Vagrant provisioner API and what events we can hook into.  Where possible we synced Vagrant commands with the corresponding Rubber tasks.
+
+If you have rubber >= 2.5.5 and Vagrant >= 1.3.0, you can stop your cluster with:
+
+`$ vagrant destroy`
+
+Older versions of Vagrant didn't support shutdown hooks for provisioners, so `vagrant destroy` would destroy the VM, but keep all the rubber state around.  In those cases, `cap rubber:destroy` would be a better option as it will clean up rubber state and destroy the VM.
