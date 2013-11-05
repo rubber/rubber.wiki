@@ -187,6 +187,8 @@ hosts:
         eager_zero: false  # Whether to create a thick virtual disk as eager zero or lazy zero.
 ```
 
+NB: Rubber needs to clone an existing VM or template to create hosts for you.  This VM must have VMware Tools installed.  You will need to create this base VM manually or find one in one of the public VM repositories, but this is a hard requirement of using vSphere with Rubber.
+
 In order to avoid duplication in each of your host configurations, you can define fallback defaults at the cloud-level similar to other Rubber configurations.  E.g.,
 
 ```
@@ -235,6 +237,12 @@ hosts:
       ip_address: '192.168.0.1
       gateway: null
 ```
+
+#### Recommendations
+
+vSphere provides a large amount of flexibility in creating your cluster.  While the `volumes` configuration in the previous configuration examples is strictly not necessary, we recommend that you start with a base VM with a small root store (<= 20 GB).  You can use this base VM for all hosts in your cluster and then configure your storage needs by mounting additional virtual disks (volumes).  The alternative is to create a variety of VM templates with various root store sizes.  There is little gain to doing so and it increases management overhead for you rather substantially.
+
+For those familiar with EC2, this recommendation roughly follows the EC2 model of a small root store with a large ephemeral store attached and mounted to /mnt.
 
 ## Storage
 
