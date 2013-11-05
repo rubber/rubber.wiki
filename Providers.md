@@ -128,6 +128,64 @@ cloud_providers:
 
 The `vagrant` cloud provider is a specialization of the `generic` provider, where we already know the instance's IP configuration.  Please review the docs on the [generic provider](https://github.com/rubber/rubber/wiki/Providers#generic) for any caveats you should be aware of.
 
+### vSphere
+
+[vSphere](http://www.vmware.com/products/vsphere/) is the commercially licensed version of VMware's ESX server, which allows for programmatic control of a cluster of virtual machines.  It allows you to create your own private computing cloud with VMs of arbitrary size on your own hardware with automatic failover.  If you're looking for a hosted vSphere solution, [MacStadium](http://macstadium.com/) has very good prices and a great sales & support team.  (Please note that no one on the rubber project makes any money from endorsing MacStadium -- we've just been very pleased with their quality of service and pricing).
+
+You can enabled this provider with:
+
+`cloud_provider: vsphere`
+
+Its required configuration is:
+
+```
+cloud_providers:
+  vsphere:
+    vcenter_host: your_vcenter_hostname_or_ip_address
+    vcenter_username: your_vcenter_username
+    vcenter_password: your_vcenter_password
+    expected_pubkey_hash: your_vsphere_api_public_key_hash
+    key_name: your_ssh_key_name
+    key_dir: "#{(File.expand_path('~') rescue '/root') + '/.rubber_your_app' }"
+    key_file: "#{Dir[key_dir + '/*' + key_name].first}"
+```
+
+The only configuration item you probably don't know off-hand is the public key hash.  I have no idea why this is required because when you supply the wrong one, the correct one is printed out for you.  So, if you don't know the value, just run with the provider once and extract it from the error message when the Rubber process fails.
+
+Unlike other cloud providers, the vSphere provider can create VMs of arbitrary size.  Likewise, the VMs do not come with a pre-configured IP address, so you'll need to configure that.  Both of these require Rubber configuration you may have not seen before:
+
+```
+staging:
+  cloud_providers:
+    vsphere:
+      region: 'Atlanta'                               # The name of the datacenter in vSphere.
+      image_id: 'base_bootstrapped-12.10-2013_10_31'  # The name of the VM or template to clone.
+      public_network_name: 'Internet Network'         # The name of the virtual switch for the public network.
+      private_network_name: 'Private Network'         # The name of the virtual switch for the private network.
+
+  memory: 8192   # Memory in MBs.
+  cpus: 8        # Number of single-core CPUs.
+
+  public_nic:
+    ip_address: '127.0.0.1'
+    subnet_mask: '255.255.255.240'
+    gateway: '127.0.0.1'
+    dns_servers: ['8.8.8.8', '8.8.4.4']
+
+  private_nic:
+    ip_address: '192.168.0.1
+    subnet_mask: '255.255.255.0'
+    dns_servers: ['8.8.8.8', '8.8.4.4']
+
+  volumes:
+    - size: 100
+      device: /dev/sdb
+      mount: /mnt
+      filesystem: ext3
+      thin: false        # Whether to create the virtual disk as thin or thick.
+      eager_zero: false  # Whether to create a thick virtual disk as eager zero or lazy zero.
+```
+
 ## Storage
 
 A storage provider corresponds to a remote data store that you read and write files or objects from.  E.g., S3 is Amazon's storage provider, part of the larger AWS suite of services.
