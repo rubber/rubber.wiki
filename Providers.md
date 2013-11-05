@@ -159,10 +159,10 @@ hosts:
   staging:
     cloud_providers:
       vsphere:
-        region: 'Atlanta'                               # The name of the datacenter in vSphere.
-        image_id: 'base_bootstrapped-12.10-2013_10_31'  # The name of the VM or template to clone.
-        public_network_name: 'Internet Network'         # The name of the virtual switch for the public network.
-        private_network_name: 'Private Network'         # The name of the virtual switch for the private network.
+        region: 'Atlanta'                              # The name of the datacenter in vSphere.
+        image_id: 'base_bootstrapped-12.10-2013_10_31' # The name of the VM or template to clone.
+        public_network_name: 'Internet Network'        # The name of the virtual switch for the public network.
+        private_network_name: 'Private Network'        # The name of the virtual switch for the private network.
 
     memory: 8192   # Memory in MBs.
     cpus: 8        # Number of single-core CPUs.
@@ -192,10 +192,10 @@ In order to avoid duplication in each of your host configurations, you can defin
 ```
 cloud_providers:
   vsphere:
-    region: 'Atlanta'                               # The name of the datacenter in vSphere.
-    image_id: 'base_bootstrapped-12.10-2013_10_31'  # The name of the VM or template to clone.
-    public_network_name: 'Internet Network'         # The name of the virtual switch for the public network.
-    private_network_name: 'Private Network'         # The name of the virtual switch for the private network.
+    region: 'Atlanta'                              # The name of the datacenter in vSphere.
+    image_id: 'base_bootstrapped-12.10-2013_10_31' # The name of the VM or template to clone.
+    public_network_name: 'Internet Network'        # The name of the virtual switch for the public network.
+    private_network_name: 'Private Network'        # The name of the virtual switch for the private network.
 
   public_nic:
     subnet_mask: '255.255.255.240'
