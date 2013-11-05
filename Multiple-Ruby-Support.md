@@ -1,6 +1,6 @@
 # Multiple Ruby Support
 
-Starting with Rubber 2.6.0, Rubber now has the ability to install multiple Ruby versions.  Historically the expectation was that you would use the same version of Ruby throughout your cluster, so we limited the scope of Rubber.  There are, however, cases where having multiple versions in use for different tasks can be valuable.  In particular, being able to have multiple Ruby versions installed can be helpful for our continuous integration templates.
+Starting with Rubber 2.7.0, Rubber now has the ability to install multiple Ruby versions.  Historically the expectation was that you would use the same version of Ruby throughout your cluster, so we limited the scope of Rubber.  There are, however, cases where having multiple versions in use for different tasks can be valuable.  In particular, being able to have multiple Ruby versions installed can be helpful for our continuous integration templates.
 
 ## Configuration
 
