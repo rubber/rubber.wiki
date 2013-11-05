@@ -155,35 +155,85 @@ The only configuration item you probably don't know off-hand is the public key h
 Unlike other cloud providers, the vSphere provider can create VMs of arbitrary size.  Likewise, the VMs do not come with a pre-configured IP address, so you'll need to configure that.  Both of these require Rubber configuration you may have not seen before:
 
 ```
-staging:
-  cloud_providers:
-    vsphere:
-      region: 'Atlanta'                               # The name of the datacenter in vSphere.
-      image_id: 'base_bootstrapped-12.10-2013_10_31'  # The name of the VM or template to clone.
-      public_network_name: 'Internet Network'         # The name of the virtual switch for the public network.
-      private_network_name: 'Private Network'         # The name of the virtual switch for the private network.
+hosts:
+  staging:
+    cloud_providers:
+      vsphere:
+        region: 'Atlanta'                               # The name of the datacenter in vSphere.
+        image_id: 'base_bootstrapped-12.10-2013_10_31'  # The name of the VM or template to clone.
+        public_network_name: 'Internet Network'         # The name of the virtual switch for the public network.
+        private_network_name: 'Private Network'         # The name of the virtual switch for the private network.
 
-  memory: 8192   # Memory in MBs.
-  cpus: 8        # Number of single-core CPUs.
+    memory: 8192   # Memory in MBs.
+    cpus: 8        # Number of single-core CPUs.
+
+    public_nic:
+      ip_address: '127.0.0.1'
+      subnet_mask: '255.255.255.240'
+      gateway: '127.0.0.1'
+      dns_servers: ['8.8.8.8', '8.8.4.4']
+
+    private_nic:
+      ip_address: '192.168.0.1
+      subnet_mask: '255.255.255.0'
+      dns_servers: ['8.8.8.8', '8.8.4.4']
+
+    volumes:
+      - size: 100
+        device: /dev/sdb
+        mount: /mnt
+        filesystem: ext3
+        thin: false        # Whether to create the virtual disk as thin or thick.
+        eager_zero: false  # Whether to create a thick virtual disk as eager zero or lazy zero.
+```
+
+In order to avoid duplication in each of your host configurations, you can define fallback defaults at the cloud-level similar to other Rubber configurations.  E.g.,
+
+```
+cloud_providers:
+  vsphere:
+    region: 'Atlanta'                               # The name of the datacenter in vSphere.
+    image_id: 'base_bootstrapped-12.10-2013_10_31'  # The name of the VM or template to clone.
+    public_network_name: 'Internet Network'         # The name of the virtual switch for the public network.
+    private_network_name: 'Private Network'         # The name of the virtual switch for the private network.
 
   public_nic:
-    ip_address: '127.0.0.1'
     subnet_mask: '255.255.255.240'
     gateway: '127.0.0.1'
     dns_servers: ['8.8.8.8', '8.8.4.4']
 
   private_nic:
-    ip_address: '192.168.0.1
     subnet_mask: '255.255.255.0'
     dns_servers: ['8.8.8.8', '8.8.4.4']
 
-  volumes:
-    - size: 100
-      device: /dev/sdb
-      mount: /mnt
-      filesystem: ext3
-      thin: false        # Whether to create the virtual disk as thin or thick.
-      eager_zero: false  # Whether to create a thick virtual disk as eager zero or lazy zero.
+hosts:
+  staging:
+    memory: 8192   # Memory in MBs.
+    cpus: 8        # Number of single-core CPUs.
+
+    public_nic:
+      ip_address: '127.0.0.1'
+
+    private_nic:
+      ip_address: '192.168.0.1
+
+    volumes:
+      - size: 100
+        device: /dev/sdb
+        mount: /mnt
+        filesystem: ext3
+        thin: false        # Whether to create the virtual disk as thin or thick.
+        eager_zero: false  # Whether to create a thick virtual disk as eager zero or lazy zero.
+```
+
+And finally, if you find that you need to override the cloud-level config for the gateway value on a per-host basis, you can do so by setting the value to `null`:
+
+```
+hosts:
+  staging:
+    private_nic:
+      ip_address: '192.168.0.1
+      gateway: null
 ```
 
 ## Storage
