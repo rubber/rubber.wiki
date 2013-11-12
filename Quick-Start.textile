@@ -59,6 +59,12 @@ cap deploy
 
 Then you should be able to browse to http://production.foo.com - rubber maps aliases to instances in the /etc/hosts file by default, so you don't need your own domain for the demo, however with your own domain you can map aliases to IPs using a dns provider like nettica/zerigo/route53.  Note that rubber:bootstrap should be idempotent, so feel free to run it multiple times in the event of a failure like a timeout getting gems from rubygems.
 
+Note that @cap rubber:create_staging@ will use @production@ as the environment for your Rails app. If you want to use @staging@ as the Rails environment you should have a @config/environments/staging.rb@ file and then use:
+
+bc. cap RUBBER_ENV=staging rubber:create_staging
+
+
+
 h3. Create a separate staging environment
 
 Want each developer to have their own custom staging instance on demand?  Easy, just:
