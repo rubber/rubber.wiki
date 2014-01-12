@@ -17,7 +17,7 @@ There are some reasons that you might (probably) want to keep backups somewhere 
 Since there are plenty of good reasons to "store the backups someplace else", Rubber also provides a very easy way to do that.  It assumes that the same Amazon account where you have your EC2 happening also has S3 storage enabled.  S3 storage is super cheap and while it isn't guaranteed storage, it has a crazy high reliability rating and is almost certainly sitting on a different hard-drive connected to a different CPU (possibly even in a different building or at a different data center) than your EC2 instance.  Further, you would have to stupidly delete two different things in two different parts of the Amazon GUI interface to loose everything, and there simply isn't anything provided in Rubber commands that would wipe out your S3 storage.  It's pretty much stupid-proof.
 
 Enabling this "extra copy" of your automated backups couldn't be easier.  Look in the Rubber.yml file for a commented out line like this:
-# backup_bucket: "#{app_name}-backups"
+> # backup_bucket: "#{app_name}-backups"
 
 Just un-comentify that one line and you will now have a new "bucket" show up in your S3 storage with the obvious name of "yourappname-backups".  The same "every-three-hours" and limited to the past week rules apply to the backups kept there by Rubber.
 
