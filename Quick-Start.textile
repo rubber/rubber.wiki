@@ -112,6 +112,16 @@ cap deploy
 
 Note the separate instances for postgresql masters and slaves - rubber automatically sets up replication for any new slave that gets created, though I leave it up to your application code to determine how to load balance.
 
+h3.  Changing cloud configurations per host
+
+You can specify specific configuration options within the hosts declaration if you need something other than the global configuration.  For example, if the master AWS configuration specified image types of c1.medium and you wanted to launch the "stag-01" host as an m1.small you would do this inside rubber.yml:
+
+bc. hosts:
+  stag-01:
+    cloud_providers:
+      aws:
+        image_type: m1.small
+
 h3.  Making things quicker
 
 If you are building staging instances a lot, or even just building many instances of a similar type (app servers, resque workers), you can bundle an existing instance as a starting point for subsequent creates.  Simply create your instance with the roles that you are happy with, do a rubber:bundle, record the AMI it reports at the end, and use that AMI for the image_id in rubber.yml
