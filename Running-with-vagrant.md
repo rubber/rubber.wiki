@@ -75,7 +75,7 @@ cloud_providers:
     key_file: '/home/dirk/.vagrant.d/insecure_private_key'
 ```
 
-And you must generate a public key as described in the FAQ.
+And you must generate a public key [as described in the FAQ](https://github.com/rubber/rubber/wiki/FAQ#wiki-why-wont-rubber-connect-to-my-ec2-instance).
 
 ## Operation
 
