@@ -6,11 +6,13 @@ Config files are just ERB templates.  There are some special variables that need
 | @read_cmd | The command to use for reading the original config file from, e.g. "crontab -l" |
 | @write_cmd | The command to use for piping the transformed config file to, e.g. "crontab -" |
 | @post | The command to run after generating the config file ONLY if it has changed |
+| @delayed_post | Similar to @post, but only run once at the end of all generation |
 | @owner | The owner the output file should have, e.g. "root" |
 | @group | The group the output file should have, e.g. "system" |
 | @perms | The permissions the output file should have, e.g. 0644 |
 | @additive | Sets transformation to be additive, only replaces between given delimiters, e.g. @additive = ["## start", "## end"] |
 | @skip | Skips file generation if the value is true |
+| @backup | Skips backup of original file during generation if the value is false |
 
 Of the above, the only variables that are required are @path or both of @read_cmd and @write_cmd
 
