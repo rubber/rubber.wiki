@@ -66,16 +66,14 @@ If none of that made sense, you may want to read up on [Rubber providers](https:
 
 ## SSH key_file
 
-At the very least you need to declare the following in your *.yml.
+As part of vulcanize, rubber will configure the vagrant environment to use the default generated vagrant ssh key in config/rubber/rubber-vagrant-env.yml:
 
 ```
 cloud_providers:
   vagrant:
     key_name: insecure_private_key
-    key_file: '/home/dirk/.vagrant.d/insecure_private_key'
+    key_file: '~/.vagrant.d/insecure_private_key'
 ```
-
-And you must generate a public key [as described in the FAQ](https://github.com/rubber/rubber/wiki/FAQ#wiki-why-wont-rubber-connect-to-my-ec2-instance).
 
 ## Operation
 
