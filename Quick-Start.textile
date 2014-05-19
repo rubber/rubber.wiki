@@ -14,7 +14,7 @@ h3. Install rubber
 
 First install the gem:
 
-bc. sudo gem install rubber
+bc. gem install rubber
 
 Then vulcanize your project:
 
