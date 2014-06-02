@@ -19,6 +19,6 @@ Like capistrano, rubber is role based, so you can define a set of configuration 
 * [[Use Rubber with multistage extension]]
 * "Bugs":http://github.com/rubber/rubber/issues
 * "Discussion Group / Mailing list":http://groups.google.com/group/rubber-ec2
-* "IRC [#rubberec2 on freenode]":irc://irc.freenode.net/rubberec2
+* "IRC [#rubber on freenode]":irc://irc.freenode.net/rubber
 * [[Articles]]
 * "Twitter":http://twitter.com/rubberec2
