@@ -75,6 +75,14 @@ cloud_providers:
     key_file: '~/.vagrant.d/insecure_private_key'
 ```
 
+## Rails Environment
+
+Since Rubber runs with RUBBER_ENV/RAILS_ENV = 'vagrant', you probably want to set up a rails environment file to run on Vagrant:
+
+```
+cp config/environments/production.rb config/environments/vagrant.rb
+```
+
 ## Operation
 
 Once your configuration is set up, you can start your cluster simply with:
