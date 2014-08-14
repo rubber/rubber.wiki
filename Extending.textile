@@ -9,7 +9,7 @@ task :custom_install do
   sudo_script <<-SCRIPT
     run_cmd
     other_cmd
-    ! cmd_that_can_have_non-zero_exit
+    ! cmd_that_can_have_non_zero_exit
   SCRIPT
 end
 
