@@ -93,10 +93,12 @@ Rubber sets up RUBBER_CONFIG/RUBBER_INSTANCE global variables within a rails ini
 h3. The rubber create command times out during allow_root_ssh. What should I do?
 
 Often this is a net-ssh timeout. Your first course of action is to try resuming the create command a few times with the following:
+```bash
 ALIAS=web01 cap rubber:refresh
 FILTER=host cap rubber:bootstrap
 cap deploy
--> Replace web01 with the instance alias you gave your app.
+```
+-> Replace _web01_ with the instance alias you gave your app.
 
 If this fails you may have an issue with your SSH keys. If Amazon produced a key for you called disney-key.pem, rename this to disney-key, place it in ~/.ec2/ and, within that same directory, generate a disney-key.pub with your public key.
 
