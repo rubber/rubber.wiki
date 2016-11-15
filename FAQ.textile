@@ -17,7 +17,7 @@ Another problem I've seen is for people that have many keys in their ssh-agent. 
 
 h3. Host is not found
 
-Running "cap rubber:create" with add to the instance-`*.yml a structure with the roles and information about the newly created instance. This file, however, needs to be updated on your SCM if that's the configured deploy method. Failing to do that will have a local instance-`*.yml version that differs from the one on the host, bringing the "Host XXX is not fount". To fix it, just commit and update your SCM version with the changes on the file.
+Running "cap rubber:create" with add to the instance-`*.yml a structure with the roles and information about the newly created instance. This file, however, needs to be updated on your SCM if that's the configured deploy method. Failing to do that will have a local instance-`*.yml version that differs from the one on the host, bringing the "Host XXX is not found". To fix it, just commit and update your SCM version with the changes on the file.
 
 h3. My main app depends on another one to work. How would I accomplish it with Rubber?
 
