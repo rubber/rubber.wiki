@@ -29,6 +29,8 @@ All the variables used in the config files (and the rubber runtime) are determin
 
 When combining host/role/environment/global variables in rubber*.yml, scalar (strings, ints) values are overidden by more specific values, that is for the same variable name in all three, the one in host takes precendence followed by environment, then role then global.  Non-scalar values (sequences, maps) are merged when combining roles, with keys in maps getting overridden by the more specific ones when there is a conflict.  There currently is no way to override a non-scalar for a more specific group, but I actually haven't needed that capability yet.  You can also refer to other variables within the file like so 'foo: "#{app_name}"'.  You are also allowed to execute arbitrary ruby code in the #{} blocks.
 
+One exception to the above is environment-specific configuration files.  Any file named with the format `rubber-[environment]-env.yml` will only be loaded for a given Rubber Environment.  For example, a file called `rubber-staging-env.yml` will be loaded when `RUBBER_ENV` is set to `staging`, but not for any other environment.
+
 Rubber provides a rails initializer to make it easy to get at configuration values from within your application.  It provides the accessors Rubber.config to contain all the configuration values (rubber*.yml) and Rubber.instances to contain a list of the cloud instances (roles, ips, etc).  These variables work just like rubber_env/rubber_instances do in your configuration template, and honor your host and role overrides.  That is, say your rubber.yml looks like:
 
 bc. foo: bar
